@@ -1,4 +1,4 @@
-#### This is only a preliminary draft. A final version will be made available after seeking developers' input and a code management meeting
+**This is only a preliminary draft. A final version will be made available after seeking developers' input and a code management meeting**
 
 1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf).The following rules are mostly based on the NCO standards. 
    

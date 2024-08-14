@@ -1,4 +1,5 @@
-**This is only a preliminary draft. A final version will be made available after developers' input and a code management meeting**
+**-This is only a preliminary draft. A final version will be made available after developers' inputs and a code management meeting**   
+**-The "community user" on this page refers to any user who doesn't run the workflow in the NCO production space**
 
 1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf).The following rules are mostly based on the NCO standards. 
    
@@ -65,10 +66,10 @@ exit 0
 12. Enfore base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03" or "003":  
 `if (( 10#${ENS_SIZE:-0} > 0 )); then`
     
-13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for community users, so the following line is added in community/rocoto/launch.sh to tweak the cpreq command form community users:  
+13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for community users, so the following line is added in workflow/rocoto/launch.sh to tweak the cpreq command form community users:  
 `export cpreq="ln -snf" #use a soft link instead of copy for non-NCO experiments`
 
-14. All files under community/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for community users.
+14. All files under workflow/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for community users.
     
 15. The following environmental variables should always be available for any tasks per the NCO standard:  
 `HOMErrfs, EXPDIR, CDATE, PDY, cyc, COMROOT, DATAROOT, VERSION, MACHINE, NET, RUN, TAG`   

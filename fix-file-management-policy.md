@@ -1,6 +1,4 @@
-(coped from the rrfsv1 practice)
-
-## General view
+## Overview
 
 Any text fix files (less than 1.5MB) will be tracked by git, just like script/config/etc files in the rrfs_workflow repo.
 

@@ -29,7 +29,7 @@ git push
 ## How to commit binary/large fix files?
 Follow the following steps:   
 
-1. put the binary/large file under FIX_RRFS2/ using the rtrr role account       
+1. put the binary/large file under FIX_RRFS2/ using the `role.rrfsfix` role account       
 `FIX_RRFS2/meshes/conus12km.grid.nc`   
          
 2. under rrfs-workflow/fix/meshes     

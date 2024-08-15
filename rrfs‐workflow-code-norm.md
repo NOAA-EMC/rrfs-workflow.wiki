@@ -1,5 +1,5 @@
 **-This is only a preliminary draft. A final version will be made available after developers' inputs and a code management meeting**   
-**-The "community user" on this page refers to any user who doesn't run the workflow in the NCO production space**
+**-The "develop user" on this page refers to GSL/EMC users who don't run the workflow in the NCO production space**
 
 1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf).The following rules are mostly based on the NCO standards. 
    
@@ -66,10 +66,10 @@ exit 0
 12. Enfore base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03" or "003":  
 `if (( 10#${ENS_SIZE:-0} > 0 )); then`
     
-13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for community users, so the following line is added in workflow/rocoto/launch.sh to tweak the cpreq command form community users:  
+13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for develop users, so the following line is added in workflow/rocoto/launch.sh to tweak the cpreq command for develop users:  
 `export cpreq="ln -snf" #use a soft link instead of copy for non-NCO experiments`
 
-14. All files under workflow/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for community users.
+14. All files under workflow/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for develop users.
     
 15. The following environmental variables should always be available for any tasks per the NCO standard:  
 `HOMErrfs, EXPDIR, CDATE, PDY, cyc, COMROOT, DATAROOT, VERSION, MACHINE, NET, RUN, TAG`   
@@ -84,7 +84,7 @@ cyc=03
 Input data should be under a directory defined by a `COMIN` variable. For example, `COMINgfs` provides IC/LBC grib2 files  
 Output data should be under a directory defined by a `COMOUT` variable. 
 
-17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Community users can set `KEEPDATA=YES` to keep working directories.   
+17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Develop users can set `KEEPDATA=YES` to keep working directories.   
 In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.
 
 18. In scripts or config files, except for a few exceptions due to NCO practices (such as `cyc`), a variable whose name starts with upper cases is assumed to be exported to a subshell (such as `LBC_OFFSET_HRS`, `COMINgfs`, etc) while all lower cases mean a temporary variable that is only visible to the script defining it and will not go into sub-shells

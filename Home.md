@@ -2,7 +2,7 @@
 
 [**rrfs‐workflow code norm**](rrfs‐workflow-code-norm)    
     
-[deply a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-real%E2%80%90time-run-in-Jet)
+[deply a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-realtime-run-in-Jet)
 
 [the cascade config structure](The-cascade-config-structure)          
 

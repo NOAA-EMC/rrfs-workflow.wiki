@@ -1,4 +1,5 @@
-# An example on deploying a new version of rrfs for Jet Realtime run 
+An example on deploying a new version of rrfs for Jet Realtime run  
+
 ### 1. Clone and build   
 replace `2.0.1` with an appropriate version number
 ```
@@ -27,6 +28,6 @@ Sometimes, manually rocoto_boot a cycle may be beneficial. For example, a new ve
 ```
 rboot 202407190000 lbc
 ```
-where `rboot` is a quick shortcut to rocoto_boot provided by the `qrocoto` tool.   
+where `rboot` is a quick command provided by the `qrocoto` tool.   
 Check [this instuction](https://github.com/rrfsx/qrocoto/wiki/qrocoto) on quickly setting up and using the `qrocoto` tool.
 

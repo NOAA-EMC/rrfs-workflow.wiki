@@ -29,5 +29,5 @@ Sometimes, manually rocoto_boot a cycle may be beneficial. For example, a new ve
 rboot 202407190000 lbc
 ```
 where `rboot` is a quick command provided by the `qrocoto` tool.   
-Check [this instuction](https://github.com/rrfsx/qrocoto/wiki/qrocoto) on quickly setting up and using the `qrocoto` tool.
+Check [this instuction](https://github.com/rrfsx/qrocoto/wiki/qrocoto) on how to quickly set up and use the `qrocoto` tool.
 

@@ -62,7 +62,9 @@ ${NDATE} -003 2024052700 # result: 2024052621
 
 ### 4. coordinating the operation part and the develop part
 For differences between the operation and develop part, check [this link](https://github.com/NOAA-EMC/rrfs-workflow/issues/437)  
-To accommodate those differences, the following measures are considered:  
+    
+To accommodate those differences, the following measures are considered:   
+    
 4.1. side loading for non-NCO tasks, such as clean, archive, graphics. They don't need J-jobs/ex-scripts and will be put under `util/sideload`.  
     
 4.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `util/sideload/launch.sh` script  is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
@@ -70,7 +72,7 @@ To accommodate those differences, the following measures are considered:
 4.3. use `${cpreq}` to copy files/directories that are required for a job to function. In most situations, soft links work better at the develop stage, so the following line is added in `util/sideload/launch.sh` to tweak the `cpreq `command for `develop`:
 `export cpreq="ln -snf"`    
     
-4.4 Use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:
+4.4 Use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
  `cp -rpL fix fix2; rm -rf fix; mv fix2 fix`  
 will make a hard copy of fix files needed for `operation`    
     

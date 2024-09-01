@@ -60,4 +60,25 @@ ${NDATE} 003 2024052700  # result: 2024052703
 ${NDATE} -003 2024052700 # result: 2024052621
 ```
 
+### 4. coordinating the operation part and the develop part
+For differences between the operation and develop part, check [this link](https://github.com/NOAA-EMC/rrfs-workflow/issues/437)  
+To accommodate those differences, the following measures are considered:  
+4.1. side loading for non-NCO tasks, such as clean, archive, graphics. They don't need J-jobs/ex-scripts and will be put under `util/sideload`.  
+    
+4.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `util/sideload/launch.sh` script  is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
+    
+4.3. use `${cpreq}` to copy files/directories that are required for a job to function. In most situations, soft links work better at the develop stage, so the following line is added in `util/sideload/launch.sh` to tweak the `cpreq `command for `develop`:
+`export cpreq="ln -snf"`    
+    
+4.4 Use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:
+ `cp -rpL fix fix2; rm -rf fix; mv fix2 fix`  
+will make a hard copy of fix files needed for `operation`    
+    
+4.5. In order to separate concerns and only export required environmental variables for a task at runtime, a cascade config structure will be adopted. Resource configuration (such as `ACCOUNT, QUEUE, PARTITION, RESERVATION, NODES, WALLTIME, NATIVE, MEMORY
+` etc) are only needed in the experiment setup process and will be separated from the runtime configuration. [More detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/The-cascade-config-structure).  
+    
+4.6.  `exp.setup` or similar files under `parm/config/exp` will be used to set up top-level variables for an experiment, such as directories, `NET, VERSION, TAG`, days if it is a realtime run or retro period if it is a retro run. Users can also preempt some environmental variables here. These files are to facilitate quickly setting up a develop experiment (retro or realtime, different machines and different grids/resolutions). These files are not needed in `operation`  
+    
+4.7. The core of the workflow will only consider the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). However, the workflow will provide example link utilities under `util` to use hard or soft links to convert users' specific naming conventions to match the NCO standard.  
+
 

@@ -39,7 +39,7 @@ This will show information about which line of which script file generates the o
 # Execute the script.
 #----------------------------------------
 export pgmout="${DATA}/OUTPUT.${task_id}"
-$SCRIPTSrrfs/exrrfs_${task_id}.sh
+$SCRIPTSrrfs/exrrfs_da.sh
 export err=$?; err_chk
 
 if [ -e "$pgmout" ]; then
@@ -50,8 +50,7 @@ fi
 # Remove the Temporary working directory
 #----------------------------------------
 cd ${DATAROOT}
-KEEPDATA_da=${KEEPDATA_da:-${KEEPDATA}}
-[[ "${KEEPDATA_da}" == "NO" ]] && rm -rf ${DATA}
+[[ "${KEEPDATA}" == "NO" ]] && rm -rf ${DATA}
 #
 date
 echo "JOB ${jobid:-} HAS COMPLETED NORMALLY!"
@@ -145,7 +144,7 @@ if (( 10#$num1 >= 10#num2 )); then
 `if [[ -z ${cycles} ]]; then`  # this is not right.             
 `if [[ -z "${cycles}" ]]; then`  # this is correct
 
-36. Any file/directory preparation work or postprocessing work should be done in an ex-script or ush-script, not in a Python script. Python scripts should NOT be used to replace anything that can be easily done in BASH, such as linking files, copying files, creating directories, etc. Python scripts are only used to fulfill a function which is almost impossible in BASH. Python scripts accept an input (a variable or an input namelist) from BASH scripts and generate outputs (return texts or an output file) for BASH scripts to continue.
+36. Any file/directory preprocessing work or postprocessing work should be done in an ex-script or ush-script, not in a Python script. Python scripts should NOT be used to replace anything that can be easily done in BASH, such as linking files, copying files, creating directories, etc. Python scripts are only used to fulfill a function which is almost impossible in BASH. Python scripts accept an input (a variable or an input namelist) from BASH scripts and generate outputs (return texts or an output file) for BASH scripts to continue.
 
 
 

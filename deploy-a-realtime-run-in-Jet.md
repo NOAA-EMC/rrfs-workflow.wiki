@@ -8,13 +8,13 @@ git clone -b rrfs-mpas-jedi --recursive git@github.com:NOAA-EMC/rrfs-workflow 2.
 cd 2.0.1/sorc
 ./build.all
 ````
-### 2. Generate the experiment and the rocoto XML file
+### 2. Setup the experiment and generate the rocoto XML file
 ```
 crontab -e # comment out the old version of the rrfs realtime run
-cd 2.0.1/rocoto
-cp ../parm/config/exp/exp.jet_conus3km exp.setup 
-# Modify exp.setup, set variables, such as VERSION, etc as eeded.
-./setup_exp.py
+cd 2.0.1/workflow
+cp exp/exp.jet_conus3km exp.setup 
+# Modify exp.setup, set variables, such as VERSION, etc as needed.
+./setup_rocoto.py
 crontab -e # make sure the new version of the rrfs realtime run is active in the crontab
 ```
 

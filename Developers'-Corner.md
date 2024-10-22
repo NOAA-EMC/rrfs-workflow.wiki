@@ -1,5 +1,3 @@
-**All configurations should be set in `config.*` files under `parm/config/`**    
-
 ### 1. exp.setup
 Setting the top level of options. Users can preempt some settings here.  
 NOTE: variables only needed in the workflow setup step and NOT needed in runtime will be dropped in the final copy of exp.setup under EXPDIR.

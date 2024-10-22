@@ -8,11 +8,13 @@ NOTE: variables only needed in the workflow setup step and NOT needed in runtime
 #### 2.1 The [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) has defined a set of variables. We should not change the meaning and usage of these variables and should not create new variables for anything covered by the NCO standard variables.
 
 #### 2.2 NCO variables relevant to non-NCO users:  
-_We try to understand these variables from our perspective. Correct us if not right  _
+_We try to understand these variables from our perspective. Correct us if not right_
     
-`NET`: different domain, grid configurations of a model, such as conus12km, conus3km, atl12km, rrfs_a, rrfs_b, etc. `NET` is fixed but we have a few choices when setting up an experiment.    
+`NET`: A reserved variable in the NCO implementation standards, it is `rrfs` for the RRFS system and `rtma` for the 3DRTMA system.
+
+`MESH_NAME`: different domain, grid configurations of a model, such as conus12km, conus3km, atl12km, etc. `MESH_NAME` is a keyword in rrfs-workflow, it is fixed but we have a few choices when setting up an experiment.    
     
-`RUN`: the top-level components of a system, for example, for GFS, `RUN` can be `gfs`, `gdas`, `enkfgdas`, `ocean`, etc. For RRFS, we may have `rrfs`, `ensrrfs`, etc. This is set automatically in runtime, users don't configure it.    
+`RUN`: the top-level subcomponents of a system, for example, for GFS, `RUN` can be `gfs`, `gdas`, `enkfgdas`, `ocean`, etc. For RRFS, we may have `rrfs`, `enkfrrfs`, `firewx`, etc. This is set automatically in runtime, users don't configure it.    
     
 `PDY`: present day in `YYYYMMDD` format   
 `cyc`: cycle time in GMT hours, formatted `HH`   
@@ -45,7 +47,7 @@ _We try to understand these variables from our perspective. Correct us if not ri
 #### 3.1 `export FCST_ONLY=${FCST_ONLY:-false}`
 If `FCST`_ONLY is exported before this line, it will take the predefined values; otherwise, it will take a default value of `false`.    
 
-#### 3.2 Get `PDY` or `cyc` for `CDATE` 
+#### 3.2 Get `PDY` or `cyc` from `CDATE` 
 ```
 CDATE="2024052700"
 PDY=${CDATE:0:8}  # eg: 20240527
@@ -54,8 +56,8 @@ cyc=${CDATE:8:2}  # eg: 00
 #### 3.3 Find previous or next few cycles - `NDATE`
 `NDATE` should be used if one wants to find the previous or next few cycles. This is more robust than coding a `date` script individually.  
 ```
-module use /PATH_TO_RDASApp/modulefiles  #replace PATH_TO_RDASApp with your actual path
-module load RDAS/jet.intel  (or hear.intel)
+module use ${HOMErrfs}/modulefiles
+module load prod_util/hera.intel
 ${NDATE} 003 2024052700  # result: 2024052703
 ${NDATE} -003 2024052700 # result: 2024052621
 ```
@@ -67,9 +69,9 @@ To accommodate those differences, the following measures are considered:
     
 4.1. side loading for non-NCO tasks, such as clean, archive, graphics. They don't need J-jobs/ex-scripts and will be put under `util/sideload`.  
     
-4.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `util/sideload/launch.sh` script  is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
+4.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `workflow/sideload/launch.sh` script is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
     
-4.3. use `${cpreq}` to copy files/directories that are required for a job to function. In most situations, soft links work better at the develop stage, so the following line is added in `util/sideload/launch.sh` to tweak the `cpreq `command for `develop`:
+4.3. use `${cpreq}` to copy files/directories that are required for a job to function. In lots of situations, soft links work better at the develop stage, so the following line is added in `workflow/sideload/launch.sh` to tweak the `cpreq `command for `develop`:
 `export cpreq="ln -snf"`    
     
 4.4 Use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
@@ -79,8 +81,8 @@ will make a hard copy of fix files needed for `operation`
 4.5. In order to separate concerns and only export required environmental variables for a task at runtime, a cascade config structure will be adopted. Resource configuration (such as `ACCOUNT, QUEUE, PARTITION, RESERVATION, NODES, WALLTIME, NATIVE, MEMORY
 ` etc) are only needed in the experiment setup process and will be separated from the runtime configuration. [More detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/The-cascade-config-structure).  
     
-4.6.  `exp.setup` or similar files under `parm/config/exp` will be used to set up top-level variables for an experiment, such as directories, `NET, VERSION, TAG`, days if it is a realtime run or retro period if it is a retro run. Users can also preempt some environmental variables here. These files are to facilitate quickly setting up a develop experiment (retro or realtime, different machines and different grids/resolutions). These files are not needed in `operation`  
+4.6.  `exp.setup` or similar files under `workflow/exp` will be used to set up top-level variables for an experiment, such as directories, `VERSION, TAG`, days if it is a realtime run or retro period if it is a retro run. Users can also preempt some environmental variables here. These files are to facilitate quickly setting up a develop experiment (retro or realtime, different machines and different grids/resolutions). These files are not needed in `operation`  
     
-4.7. The core of the workflow will only consider the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). However, the workflow will provide example link utilities under `util` to use hard or soft links to convert users' specific naming conventions to match the NCO standard.  
+4.7. The core of the workflow will only consider the NCO naming convention for all existing operational model products (such as gfs products, etc). However, the workflow will provide example link utilities under `workflow/ush` to use hard or soft links to convert users' specific naming conventions to match the NCO standard.  
 
 

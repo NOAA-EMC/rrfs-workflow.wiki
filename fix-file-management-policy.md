@@ -15,9 +15,10 @@ The "init.sh" script under rrfs-workflow/ush will create correct links based on 
    * The build step will run "init.sh" automatically.
    * If cloning the "rrfs-workflow" independently, one needs to run "init.sh" first
    * If fix/INIT_DONE exists, it means the local work copy has already initialized fix/.
-   * setup_exp.py will also run "init.sh".
+   * setup_rocoto.py will also run "init.sh".
 
-## How to commit text fix files?
+## How to commit text fix files? 
+Same as committing all scripts/codes:
 ```
 git add   
 git commit   
@@ -27,7 +28,7 @@ git push
 ## How to commit binary/large fix files?
 Follow the following steps:   
 
-1. put the binary/large file under FIX_RRFS2/ using the `role.rrfsfix` role account       
+1. put the binary/large file under FIX_RRFS2/ using the `role.rrfsfix` role account, for example:       
 `FIX_RRFS2/meshes/conus12km.grid.nc`   
          
 2. under rrfs-workflow/fix/meshes     
@@ -46,16 +47,11 @@ git push
 `chmod -w -R meshes/conus12km.grid.nc`  
 
 2. Add a descriptive suffix to the file name so as to self-describe it as much as possible. For example:  
-`3drtma_berror_stats_heightDepedent_20200528`
-
-#### Possible situations when modifying fix files:   
-
-1.  cp: try to overwrite 'testlink', overriding mode 0444 (r--r--r--)?   
-2.  E45: 'readonly' option is set (add ! to override)                                                                        
+`3drtma_berror_stats_heightDepedent_20200528`                                                                      
 
 ## Change the FIX_RRFS location   
 
-1. modify ush/fix_rrfs_locations.sh   
+1. modify ush/init.sh   
 2. `ln -snf /to/your/FIX_RRFS fix/.agent`   (this will be overwritten when init.sh runs)   
   
 Don't use a linked directory as we cannot track individual files inside a linked directory.    

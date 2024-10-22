@@ -54,8 +54,7 @@ cyc=${CDATE:8:2}  # eg: 00
 #### 3.3 Find previous or next few cycles - `NDATE`
 `NDATE` should be used if one wants to find the previous or next few cycles. This is more robust than coding a `date` script individually.  
 ```
-module use ${HOMErrfs}/modulefiles
-module load prod_util/hera.intel
+source ${HOMErrfs}/workflow/ush/load_prod_util.sh
 ${NDATE} 003 2024052700  # result: 2024052703
 ${NDATE} -003 2024052700 # result: 2024052621
 ```

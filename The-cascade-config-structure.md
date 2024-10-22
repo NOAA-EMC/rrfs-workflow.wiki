@@ -20,8 +20,7 @@ export WALLTIME_FCST=${WALLTIME_FCST:-"00:50:00"}
 ```
     
 ### exp.setup
-Set up top-level options for an experiment, such as directories, `NET`, `VERSION`, `TAG`, days for a realtime run or retro period for a retro run.    
-Community users (non-NCO environment) can also preempt some variables through this file.
+Set up top-level options for an experiment, such as directories, `VERSION`, `TAG`, days for a realtime run or retro period for a retro run.   Users (non-NCO environment) can also preempt some variables through this file.
     
 ### config.base
 Most system settings go into this file

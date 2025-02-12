@@ -63,7 +63,7 @@ exit 0
 11. Use `==` instead of `=` for string comparison. Double-quote strings to be compared. For example:
 `if [[ "${begin}" == "YES" ]]; then`
     
-12. Enfore base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03" or "003":  
+12. Enforce base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03" or "003":  
 `if (( 10#${ENS_SIZE:-0} > 0 )); then`
     
 13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for develop users, so the following line is added in workflow/rocoto/launch.sh to tweak the cpreq command for develop users:  

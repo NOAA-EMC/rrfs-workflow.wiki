@@ -1,11 +1,12 @@
-**-This is only a preliminary draft. A final version will be made available after developers' inputs and a code management meeting**   
+**-This is only a preliminary draft. A final version will be made available after the developers' inputs**   
 **-The "develop user" on this page refers to GSL/EMC users who don't run the workflow in the NCO production space**
 
-1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf).The following rules are mostly based on the NCO standards. 
+1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) and the [BASH shell style guide](https://google.github.io/styleguide/shellguide.html#s9-conclusion).   
+The following norm translates the NCO standards and the BASH guide to practical actional items.
    
 2. Think big. The workflow will include complicated DA logics, different domains/resolutions (such as CONUS vs NA, 3km vs 12km, etc), spinup and prod cycles, ensemble components, air quality components, RTMA applications, etc.
 3. The core of the workflow will only consider the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). However, the workflow will provide link scripts to use hard or soft links to convert users' specific naming conventions to match the NCO standard.
-4. Reduce the Python library dependencies as much as possible for the workflow.
+4. Reduce the Python library dependencies as much as possible for the workflow to reduce long-time maintenance needs.
 5. It is recommended to use only BASH or Python for scripting.  
 Every script file (bash or python) should be set as executable and can run from the command line directly as `./myscript.sh` or `./myscript.py`   
 so add the following shebang to the first line of the script files:   
@@ -13,8 +14,8 @@ so add the following shebang to the first line of the script files:
 the above is preferred, but `#!/bin/bash` is also acceptable.        
 or      
 `#!/usr/bin/env python`      
-6. One can source other bash files to set relevant environment variables at the beginning of a J-job
-7. Put the following three lines in a J-job script at the beginning:  
+6. One can source other bash files inside the ex-scripts
+7. Put the following three lines in any runtime scripts at the beginning:  
 ```
 declare -rx PS4='+ $(basename ${BASH_SOURCE[0]:-${FUNCNAME[0]:-"Unknown"}})[${LINENO}]${id}: '
 set -x

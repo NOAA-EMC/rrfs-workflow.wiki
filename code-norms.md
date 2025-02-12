@@ -80,9 +80,7 @@ PDY=20240527
 cyc=03
 ```
     
-16. All tasks have an input and output. 
-Input data should be under a directory defined by a `COMIN` variable. For example, `COMINgfs` provides IC/LBC grib2 files  
-Output data should be under a directory defined by a `COMOUT` variable. 
+16. All tasks have an input and output, from/to either `com` or `umbrella` 
 
 17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Develop users can set `KEEPDATA=YES` to keep working directories.   
 In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.

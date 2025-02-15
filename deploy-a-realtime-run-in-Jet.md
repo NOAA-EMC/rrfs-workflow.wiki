@@ -1,5 +1,25 @@
 An example on deploying a new version of rrfs for Jet Realtime run  
 
+### 0. A few tips for maintaining  the Jet real-time runs:
+* Each time deploying a new version, the workflow will automatically set a two-month period, no need to manually set the run period. However, it is always a good idea to check the rrfs.xml file before resuming the real-time runs.
+* If we need to extend the rrfs.xml run period, one can change the Y1/M1/D1/Y2/M2/D1 variables.
+* If it is in Dec, one needs to change `&M1;-&M2;` to `&M1;,&M2;` in order to pass from one year to another year.   
+   
+Examples:
+```
+<!ENTITY Y1 "2024">
+<!ENTITY M1 "12">
+<!ENTITY D1 "26">
+<!ENTITY H1 "00">
+
+<!ENTITY Y2 "2025">
+<!ENTITY M2 "01">
+<!ENTITY D2 "31">
+<!ENTITY H2 "00">
+...
+<cycledef group="spin-up"> 00 03-08,15-20 * &M1;,&M2; &Y1;-&Y2; *</cycledef>
+```
+
 ### 1. Clone and build   
 replace `2.0.1` with an appropriate version number
 ```

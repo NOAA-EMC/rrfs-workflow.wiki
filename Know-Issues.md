@@ -1,0 +1,1 @@
+1. We use invariant.nc to generate lbc files and found that different external models will need separate invariant.nc files otherwise the model run will crash immediately. So we generated invariant.RAP and invariant.GFS for L60 levels. We need those sets for L62 and L65 as well.

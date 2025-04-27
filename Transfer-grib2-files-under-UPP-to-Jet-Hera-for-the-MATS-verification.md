@@ -10,7 +10,7 @@ The tarball file is around 114 GB. There are a few ways to transfer the file. Bu
 
 ### 3. Untar the tarball 
 ```
-mkdir cyc_noDA
+cd cyc_noDA
 tar -xvf cyc_noDA.tar
 rm cyc_noDA.tar
 ```
@@ -42,5 +42,5 @@ and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.
   
 Now you should be able to see your experiment name in the [MATS](https://gsl.noaa.gov/mats/upperair) data source drop-down list.
 
-### 6. Log your experiment in the [RRFSv2 retro Google sheet](https://docs.google.com/spreadsheets/d/1BQRlMFAzUbW98YyZILTKPQAeePOTJL6s5PX4rKzhq0o/edit?gid=0#gid=0)
+### 6. Log your experiment in the [RRFSv2 retro Google sheet](https://docs.google.com/spreadsheets/d/1BQRlMFAzUbW98YyZILTKPQAeePOTJL6s5PX4rKzhq0o/edit?gid=0#gid=0) if you have not done so.
 FYI, here is the [RRFSv2 retro main documentation](https://docs.google.com/document/d/1IAMoSHkFEoe9_bAqSglz5AvABg-B90fjJu2qqrDF3Og/edit?tab=t.b4se14r5zy6e)

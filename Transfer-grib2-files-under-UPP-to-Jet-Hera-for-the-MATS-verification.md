@@ -22,7 +22,7 @@ The following steps are examples for the upper air verification of the above exp
 ```
 sudo su - role.amb-verif
 cd  ~role.amb-verif/RR_uaverif/RR_retro
-ln -s /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA    RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
+ln -snf /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA    RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
 cd  ..
 process_retro4.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  1714953600  1715554800  FW-to-Wobus  1
 ```

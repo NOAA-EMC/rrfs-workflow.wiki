@@ -51,7 +51,7 @@ retro2.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  1714953600  1715554800  1
 ```
 and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
   
-Now you should be able to see your experiment name in the [MATS](https://gsl.noaa.gov/mats/upperair) data source drop-down list.
+Now you should be able to see your experiment name in the [MATS](https://gsl.noaa.gov/mats) data source drop-down list.
 
 ### 6. Log your experiment in the [RRFSv2 retro Google sheet](https://docs.google.com/spreadsheets/d/1BQRlMFAzUbW98YyZILTKPQAeePOTJL6s5PX4rKzhq0o/edit?gid=0#gid=0) if you have not done so.
 FYI, here is the [RRFSv2 retro main documentation](https://docs.google.com/document/d/1IAMoSHkFEoe9_bAqSglz5AvABg-B90fjJu2qqrDF3Og/edit?tab=t.b4se14r5zy6e)

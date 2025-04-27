@@ -41,3 +41,5 @@ date -d '2024-05-12 23:00:00 UTC' +%s
 and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)  
   
 Now you should be able to see your experiment name in the [MATS](https://gsl.noaa.gov/mats/upperair) data source drop-down list.
+
+### 6. Log your experiment in the [RRFSv2 retro Google sheet](https://docs.google.com/spreadsheets/d/1BQRlMFAzUbW98YyZILTKPQAeePOTJL6s5PX4rKzhq0o/edit?gid=0#gid=0)

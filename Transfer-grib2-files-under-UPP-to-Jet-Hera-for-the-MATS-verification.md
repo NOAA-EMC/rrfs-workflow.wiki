@@ -16,7 +16,7 @@ rm cyc_noDA.tar
 ```
 
 Follow the [Upper Air](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0) and [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
-The following steps are examples for the upper air verification of the above experiment (be sure to replace it with your experiment name).
+The following steps are examples for the verification of the above experiment (be sure to replace it with your experiment name).
 
 ### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl`
 You will need to provide the start and end epochs (or start and end seconds since a base epoch) for the PERL script.   
@@ -28,20 +28,28 @@ date -d '2024-05-06 00:00:00 UTC' +%s
 date -d '2024-05-12 23:00:00 UTC' +%s
 1715554800
 ```
-Now run the follow commands
+Now run the following commands
 ```
 sudo su - role.amb-verif
 cd  ~role.amb-verif/RR_uaverif/RR_retro
 ln -snf /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA    RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
 cd  ..
 process_retro4.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  1714953600  1715554800  FW-to-Wobus  1
+
+
+cd ~role.amb-verif/ruc_madis_surface/RR_retro
+ln -snf /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA    RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
+cd ..
+retro2.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  1714953600  1715554800  1
+
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website
 ```
 ~/mats_metadata/update_metadata_upperair.py  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
+“~/mats_metadata/update_metadata_surface.py  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
 ```
-and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)  
+and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
   
 Now you should be able to see your experiment name in the [MATS](https://gsl.noaa.gov/mats/upperair) data source drop-down list.
 

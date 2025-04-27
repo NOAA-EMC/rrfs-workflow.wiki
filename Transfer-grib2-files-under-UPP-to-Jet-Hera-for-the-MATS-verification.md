@@ -1,4 +1,4 @@
-### 1. Tar all UPP directories, keeping the links
+### 1. Tar all UPP directories, preserving the links
 ```
 # go to the COMROOT
 cd /gpfs/f6/bil-fire10-oar/world-shared/gge/OPSROOT/cyc_noDA/com/rrfs/v2.1.0
@@ -15,6 +15,15 @@ tar -xvf cyc_noDA.tar
 rm cyc_noDA.tar
 ```
 
-Follow the [Upper Air](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0) and [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system. The following steps are examples:
+Follow the [Upper Air](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0) and [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system. The following steps are examples for the upper air verification:
 
-### 4. Sudo to `role.amb-verif`
+### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl`
+```
+sudo su - role.amb-verif
+cd ~role.amb-verif/RR_uaverif/RR_retro
+ln -s /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
+cd ..
+process_retro4.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  123 123 FW-to-Wobus 1
+```
+You will need the start and end epochs (or start and end seconds since a base epoch).   
+The base epoch is January 1, 1970, at 00:00:00 UTC`

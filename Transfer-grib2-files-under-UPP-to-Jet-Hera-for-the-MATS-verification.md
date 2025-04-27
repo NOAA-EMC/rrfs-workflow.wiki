@@ -19,19 +19,22 @@ Follow the [Upper Air](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJP
 The following steps are examples for the upper air verification of the above experiment (be sure to replace it with your experiment name).
 
 ### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl`
+You will need to provide the start and end epochs (or start and end seconds since a base epoch) for the PERL script.   
+The base epoch used here is `January 1, 1970, at 00:00:00 UTC`.  
+To compute the correct epochs for your retro, follow the examples here:
+```
+date -d '2024-05-06 00:00:00 UTC' +%s
+1714953600
+date -d '2024-05-12 23:00:00 UTC' +%s
+1715554800
+```
+Now run the follow commands
 ```
 sudo su - role.amb-verif
 cd  ~role.amb-verif/RR_uaverif/RR_retro
 ln -snf /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA    RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
 cd  ..
 process_retro4.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  1714953600  1715554800  FW-to-Wobus  1
-```
-You will need to provide the start and end epochs (or start and end seconds since a base epoch) for the above perl script.   
-The base epoch used here is `January 1, 1970, at 00:00:00 UTC`.  
-To compute the correct epochs for your retro, follow the examples here:
-```
-date -d '2024-05-06 00:00:00 UTC' +%s
-date -d '2024-05-12 23:00:00 UTC' +%s
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website

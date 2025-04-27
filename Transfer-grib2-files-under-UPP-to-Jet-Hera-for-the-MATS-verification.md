@@ -1,0 +1,20 @@
+### 1. Tar all UPP directories, keeping the links
+```
+# go to the COMROOT
+cd /gpfs/f6/bil-fire10-oar/world-shared/gge/OPSROOT/cyc_noDA/com/rrfs/v2.1.0
+tar -cvf cyc_noDA.tar rrfs.*/*/upp
+```
+
+### 2. Create a directory in your account on Jet/Hera and transfer the tar file there
+The tarball file is around 114 GB. There are a few ways to transfer the file. But it is recommended to use [Globus](https://www.globus.org/). You may find the Globus instruction at [the RDHPCS wiki here](https://docs.rdhpcs.noaa.gov/data/globus_online_data_transfer.html)
+
+### 3. Untar the tarball 
+```
+mkdir cyc_noDA
+tar -xvf cyc_noDA.tar
+rm cyc_noDA.tar
+```
+
+Follow the [Upper Air](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0) and [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system. The following steps are examples:
+
+### 4. Sudo to `role.amb-verif`

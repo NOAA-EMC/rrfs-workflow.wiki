@@ -14,6 +14,4 @@
 
 [developers' corner](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Developers'-Corner)  
 
-[known issues](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Know-Issues)
-
 [rrfs-workflow in-depth](https://docs.google.com/presentation/d/1HPx2LzX8Hf9Imztl4OpyXdyTTWoN4hBOId4AP7bhyYM/edit?slide=id.g330660abd74_0_6#slide=id.g330660abd74_0_6)

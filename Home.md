@@ -2,7 +2,7 @@
 
 [**rrfs‐workflow code norm**](code-norms)    
 
-[**Address the Linter comments**](Address-the-Linter-comments)    
+[Address the Linter comments](Address-the-Linter-comments)    
 
 [Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification](Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification)
     
@@ -14,4 +14,4 @@
 
 [developers' corner](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Developers'-Corner)  
 
-[rrfs-workflow in-depth](https://docs.google.com/presentation/d/1HPx2LzX8Hf9Imztl4OpyXdyTTWoN4hBOId4AP7bhyYM/edit?slide=id.g330660abd74_0_6#slide=id.g330660abd74_0_6)
+[**rrfs-workflow in-depth**](https://docs.google.com/presentation/d/1HPx2LzX8Hf9Imztl4OpyXdyTTWoN4hBOId4AP7bhyYM/edit?slide=id.g330660abd74_0_6#slide=id.g330660abd74_0_6)

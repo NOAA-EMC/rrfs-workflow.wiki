@@ -28,7 +28,7 @@ date -d '2024-05-06 00:00:00 UTC' +%s
 date -d '2024-05-12 23:00:00 UTC' +%s
 1715554800
 ```
-Now run the following commands:  
+Now run the following commands (replace `retroDIR` and `expName` with yours):  
 *(note: role.amb-verif uses `tcsh`)*
 ```
 sudo su - role.amb-verif

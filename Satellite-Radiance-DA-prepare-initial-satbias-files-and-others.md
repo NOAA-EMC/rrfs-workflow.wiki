@@ -37,5 +37,5 @@ Real-time runs can look back 5 cycles to find satbias files. So, real-time POCs 
 In the situation when we bump the version number of rrfs-workflow or rrfs-workflow stops for more than 5 hours, real-time POCs can utilize the `prep_satbias.sh` tool as well.
 
 ### 2. How to determine the above `[satbias_path]` parameter for retros?  
-This parameter is optional. If it is missing, `prep_satbias.sh` will copy staged satbias files from `${FIXrrfs}/satbias_init`
-One can put satbias files in any locations as long as it is accessible by the `prep_satbias.sh` command
+This parameter is optional. If it is missing, `prep_satbias.sh` will copy staged satbias files from `${FIXrrfs}/satbias_init`.  
+One can put satbias files in any locations as long as it is accessible by the `prep_satbias.sh` command.

@@ -18,7 +18,7 @@ a. A retro starts at `2024050600` without spinup cycles, then the first JEDIVAR/
 b. A retro starts at `2024050600` with spinup cycles starting at 03/15z, then the first JEDIVAR/GETKF_SOLVER cycle will be `2024050603` and we will use `2024050602` when running `prep_satbias.sh`.
 
 #### (2). What about `COLDSTART_CYCS_DO_DA=false`?
-Although we don't do DA updates at the cold start cycles, the JEDIVAR/GETKF_SOLVER cycle will run regardless and it will roll over stabias files for the next cycle.
+Although we don't do DA updates at the cold start cycles under this setting, the JEDIVAR/GETKF_SOLVER task will still run (without DA updates), and it will roll over stabias files for the next cycle.
 
 #### (3). What about real-time runs?
 Real-time runs can look back 5 cycles to find satbias files. So, real-time POCs only need to make sure there are satbias files available in the past 5 cycles.   

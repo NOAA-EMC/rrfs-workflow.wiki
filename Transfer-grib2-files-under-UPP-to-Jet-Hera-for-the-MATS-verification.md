@@ -28,26 +28,31 @@ date -d '2024-05-06 00:00:00 UTC' +%s
 date -d '2024-05-12 23:00:00 UTC' +%s
 1715554800
 ```
-Now run the following commands
+Now run the following commands:  
+*(note: role.amb-verif uses `tcsh`)*
 ```
 sudo su - role.amb-verif
+
+set retroDIR="/lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA"
+set expName="RRFSv2_conus_12km_ret_May2024_my_exp_name"
+
 cd  ~role.amb-verif/RR_uaverif/RR_retro
-ln -snf /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA    RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
+ln -snf ${retroDIR}  ${expName}
 cd  ..
-process_retro4.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  1714953600  1715554800  FW-to-Wobus  1
+process_retro4.pl  ${expName}  1714953600  1715554800  FW-to-Wobus  1
 
 
 cd ~role.amb-verif/ruc_madis_surface/RR_retro
-ln -snf /lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA    RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
+ln -snf ${retroDIR}  ${expName}
 cd ..
-retro2.pl  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA  1714953600  1715554800  1
+retro2.pl  ${expName}  1714953600  1715554800  1
 
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website
 ```
-~/mats_metadata/update_metadata_upperair.py  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
-~/mats_metadata/update_metadata_surface.py  RRFSv2_conus_12km_ret_May2024_GE_cyc_noDA
+~/mats_metadata/update_metadata_upperair.py  ${expName}
+~/mats_metadata/update_metadata_surface.py  ${expName}
 ```
 and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
   

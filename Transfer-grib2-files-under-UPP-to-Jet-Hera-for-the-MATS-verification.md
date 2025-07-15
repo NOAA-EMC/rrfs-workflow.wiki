@@ -15,10 +15,10 @@ tar -xvf cyc_noDA.tar
 rm cyc_noDA.tar
 ```
 
-Follow the [Upper Air](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0) and [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
+Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0) and [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
 The following steps are examples for the verification of the above experiment (be sure to replace it with your experiment name).
 
-### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl` `retro2.pl`
+### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl` `retro2.pl` `gen_retro_acars_stats3.pl`
 You will need to provide the start and end epochs (or start and end seconds since a base epoch) for the PERL script.   
 The base epoch used here is `January 1, 1970, at 00:00:00 UTC`.  
 To compute the correct epochs for your retro, follow the examples here:
@@ -45,7 +45,16 @@ process_retro4.pl  ${expName}  1714953600  1715554800  FW-to-Wobus  1
 cd ~role.amb-verif/ruc_madis_surface/RR_retro
 ln -snf ${retroDIR}  ${expName}
 cd ..
-retro2.pl  ${expName}  1714953600  1715554800  1
+retro2.pl  ${expName}  1714953600  1715554800  1   
+
+
+cd ~role.amb-verif/acars_RR/retro_runs
+ln -snf ${retroDIR} ${expName}
+cd ..
+cp fcst_lens_template ${expName}_fcst_lens
+./gen_retro_acars_stats3.pl ${expName} 1714953600 1715554800 37
+./load_acars_model_data_retro2.pl
+
 
 ```
 
@@ -53,6 +62,7 @@ retro2.pl  ${expName}  1714953600  1715554800  1
 ```
 ~/mats_metadata/update_metadata_upperair.py  ${expName}
 ~/mats_metadata/update_metadata_surface.py  ${expName}
+~/mats_metadata/update_metadata_aircraft.py {expName}
 ```
 and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
   

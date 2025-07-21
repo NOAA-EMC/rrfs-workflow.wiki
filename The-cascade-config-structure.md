@@ -1,4 +1,4 @@
-# config/ structure
+# The config cascade structure
 Use a cascade structure to separate concerns so that a task/job only need to define required environmental variables in runtime
 
 `   config.${MACHINE} -> config.base -> [config.realtime if it is a realtime run]`   

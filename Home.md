@@ -8,7 +8,7 @@
 
 [Satellite-Radiance-DA-prepare-initial-satbias-files-and-others](Satellite-Radiance-DA-prepare-initial-satbias-files-and-others)
     
-[deply a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-realtime-run-in-Jet)
+[deploy a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-realtime-run-in-Jet)
 
 [the cascade config structure](The-cascade-config-structure)          
 

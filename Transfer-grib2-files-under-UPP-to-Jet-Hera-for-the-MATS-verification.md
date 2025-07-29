@@ -62,7 +62,7 @@ cp fcst_lens_template ${expName}_fcst_lens
 ```
 ~/mats_metadata/update_metadata_upperair.py  ${expName}
 ~/mats_metadata/update_metadata_surface.py  ${expName}
-~/mats_metadata/update_metadata_aircraft.py {expName}
+~/mats_metadata/update_metadata_aircraft.py ${expName}
 ```
 and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/upperair/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/surface/refreshMetadata)
   

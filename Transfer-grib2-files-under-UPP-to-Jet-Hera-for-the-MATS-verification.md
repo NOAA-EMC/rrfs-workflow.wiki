@@ -64,7 +64,7 @@ cp fcst_lens_template ${expName}_fcst_lens
 ~/mats_metadata/update_metadata_surface.py  ${expName}
 ~/mats_metadata/update_metadata_aircraft.py {expName}
 ```
-and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
+and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/upperair/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/surface/refreshMetadata)
   
 Now you should be able to see your experiment name in the https://gsl.noaa.gov/mats/ data source drop-down list.
 

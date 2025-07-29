@@ -52,7 +52,7 @@ cd ~role.amb-verif/acars_RR/retro_runs
 ln -snf ${retroDIR} ${expName}
 cd ..
 cp fcst_lens_template ${expName}_fcst_lens
-./gen_retro_acars_stats3.pl ${expName} 1714953600 1715554800 37
+./gen_retro_acars_stats3.pl ${expName} 1714953600 1715554800 37 1
 ./load_acars_model_data_retro2.pl
 
 

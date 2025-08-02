@@ -37,3 +37,5 @@ We can do this by modifying the `rrfs.xml` file.
   <envar><name>KEEPDATA</name><value>YES</value></envar>
 ```
 This additional `<envar>` will ovewrite the default `KEEPDATA=NO` setting.
+
+Now one is able to run RRFSv2 experiments with `DATA` and `UMBRELLA_DATA` purged in time except the JEDIVAR task

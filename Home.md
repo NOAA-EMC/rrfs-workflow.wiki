@@ -12,6 +12,8 @@
 
 [the cascade config structure](The-cascade-config-structure)          
 
+[How to set KEEPDATA=YES for given tasks while other tasks default to NO?](https://github.com/NOAA-EMC/rrfs-workflow/wiki/How-to-set-%60KEEPDATA=YES%60-for-given-tasks-(such-as-jedivar)%3F)
+
 [fix file management policy](fix-file-management-policy)
 
 [run-experiments-using-restart-files](run-experiments-using-restart-files)

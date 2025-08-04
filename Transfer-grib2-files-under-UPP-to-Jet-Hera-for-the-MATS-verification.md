@@ -1,3 +1,5 @@
+#### NOTE: MATS retro name cannot exceed 46 characters otherwise at least surface verification will fail
+
 ### 1. Tar all UPP directories, preserving the links
 ```
 # go to the COMROOT

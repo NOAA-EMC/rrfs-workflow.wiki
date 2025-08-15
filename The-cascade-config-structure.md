@@ -1,7 +1,7 @@
 # The config cascade structure
 Use a cascade structure to separate concerns so that a task/job only need to define required environmental variables in runtime
 
-`   config.${MACHINE} -> config.base -> [config.realtime if it is a realtime run]`   
+`   config.${MACHINE} -> config.meshdep -> config.base -> [config.realtime if it is a realtime run]`   
 **NOTE**:  
 1. `[ ]` means optional
 2. Many resource-related configurations (queue/account,etc) are only visible in the workflow setup process and are not needed in runtime
@@ -17,6 +17,9 @@ export WALLTIME_FCST=${WALLTIME_FCST:-"00:50:00"}
     
 ### exp.setup
 Set up top-level options for an experiment, such as directories, `VERSION`, `TAG`, days for a realtime run or retro period for a retro run.   
+
+### config.meshdep
+Set mesh dependent settings in this file
     
 ### config.base
 Most default system settings go into this file

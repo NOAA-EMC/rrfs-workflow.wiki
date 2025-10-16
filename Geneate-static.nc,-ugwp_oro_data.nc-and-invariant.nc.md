@@ -1,0 +1,47 @@
+invariant.nc will be different for different INPUT source models (GFS, GEFS, RAP, etc).
+
+### 1. clone and build rrfs-workflow
+### 2. get the grid.nc and graph.info files
+There are different methods to generate target `grid.nc` and `graph.info` files.    
+This page assumes they are already available, for example `ar3.5km.grid.nc` and `ar3.5km.graph.info`.    
+<br>
+Copy the files to `rrfs-workflow/fix` as follows:
+```
+cp ar3.5km.grid.nc to fix/mesh
+cp ar3.5km.graph.info to fix/graphinfo
+```
+
+### 3. Set up an rrfs-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
+#### 3.1. start from a template exp file, such as exp/exp.conus12km
+Modify `MESH_NAME`, `KEEPDATA=YES` and other variables as needed and then use `setup_rocoto.py` to set up an experiment
+
+#### 3.2. Modify files under `parm/`
+```
+wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/streams.init_atmosphere.static
+wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/namelist.init_atmosphere.static
+mv streams.init_atmosphere.static streams.init_atmosphere
+vimdiff convection_permitting/namelist.init_atmosphere namelist.init_atmosphere.static
+        # modify config_geog_data_path as needed
+```
+
+### 3.3. Modify `scripts/exrrfs_ic.sh`
+Find the following line:
+```
+${cpreq} "${FIXrrfs}/meshes/${MESH_NAME}.static.nc" static.nc
+```
+replace `static.nc` with `grid.nc`
+
+### 3.4. go to expdir and run the first cycle
+```
+bkg_rrun 202405060000
+```
+
+### 3.5. copy `static.nc` and `ugwp_oro_data.nc` out of the IC task run directory
+Eg:
+```
+cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
+cp static.nc $DEST/ar3.5km.static.nc
+cp ugwp_oro_data.nc $DEST/ar3.5km.ugwp_oro_data.nc
+```
+
+

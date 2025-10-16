@@ -13,7 +13,7 @@ cp ar3.5km.graph.info to fix/graphinfo
 
 ### 3. Set up an rrfs-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
 #### 3.1. start from a template exp file, such as exp/exp.conus12km
-Modify `MESH_NAME`, `KEEPDATA=YES` and other variables as needed and then use `setup_rocoto.py` to set up an experiment
+Set `MESH_NAME`, **`KEEPDATA=YES`** and other variables as needed and then use `setup_rocoto.py` to set up an experiment
 
 #### 3.2. Modify files under `parm/`
 ```
@@ -31,7 +31,8 @@ ${cpreq} "${FIXrrfs}/meshes/${MESH_NAME}.static.nc" static.nc
 ```
 replace `static.nc` with `grid.nc`
 
-### 3.4. go to expdir and run the first cycle
+### 3.4. go to expdir and run the first cycle up to completion of the `ic` task
+One may change `cyclethrottle="1"` in rrfs.xml but this is not a must
 ```
 bkg_rrun 202405060000
 ```

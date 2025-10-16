@@ -70,5 +70,5 @@ rboot 202405060000 ic
 Eg:
 ```
 cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
-cp invariant.nc $DEST/ar3.5km.invariant_L60_GFS.nc
+cp invariant.nc $DEST/ar3.5km.invariant.nc_L60_GFS
 ```

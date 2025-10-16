@@ -7,6 +7,8 @@
 [Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification](Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification)
 
 [Satellite-Radiance-DA-prepare-initial-satbias-files-and-others](Satellite-Radiance-DA-prepare-initial-satbias-files-and-others)
+
+[generate-new-partition-graphinfo-files](generate-new-partition-graphinfo-files)
     
 [deploy a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-realtime-run-in-Jet)
 

@@ -19,9 +19,9 @@ Set `MESH_NAME`, **`KEEPDATA=YES`** and other variables as needed and then use `
 ```
 wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/streams.init_atmosphere.static
 wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/namelist.init_atmosphere.static
-mv streams.init_atmosphere.static streams.init_atmosphere
+cp streams.init_atmosphere.static streams.init_atmosphere
 vimdiff convection_permitting/namelist.init_atmosphere namelist.init_atmosphere.static
-        # modify config_geog_data_path as needed
+        # modify config_geog_data_path, etc as needed
 ```
 
 ### 3.3. Modify `scripts/exrrfs_ic.sh`
@@ -45,4 +45,30 @@ cp static.nc $DEST/ar3.5km.static.nc
 cp ugwp_oro_data.nc $DEST/ar3.5km.ugwp_oro_data.nc
 ```
 
+### 4. Generate `invariant.nc`
+#### 4.1. Modify files under `parm/`
+```
+wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/streams.init_atmosphere.invariant.nc
+wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/namelist.init_atmosphere.invariant.nc
+cp streams.init_atmosphere.invariant  streams.init_atmosphere
+vimdiff convection_permitting/namelist.init_atmosphere namelist.init_atmosphere.invariant
+       # modify config_geog_data_path, etc as needed
+```
 
+### 4.2. revert the previous change to `scripts/exrrfs_ic.sh` in 3.3
+```
+git checkout scripts/exrrfs_ic.sh
+```
+
+### 4.3. go to expdir and rewind/reboot the `ic` task
+```
+rwind 202405060000 ic
+rboot 202405060000 ic
+```
+
+### 4.4. copy `invariant.nc` out of the IC task run directory
+Eg:
+```
+cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
+cp invariant.nc $DEST/ar3.5km.invariant_L60_GFS.nc
+```

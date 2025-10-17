@@ -1,7 +1,7 @@
 invariant.nc will be different for different INPUT source models (GFS, GEFS, RAP, etc).
 
-### 1. clone and build rrfs-workflow
-### 2. get the grid.nc and graph.info files
+# 1. clone and build rrfs-workflow
+# 2. get the grid.nc and graph.info files
 There are different methods to generate target `grid.nc` and `graph.info` files.    
 This page assumes they are already available, for example `ar3.5km.grid.nc` and `ar3.5km.graph.info`.    
 <br>
@@ -11,7 +11,7 @@ cp ar3.5km.grid.nc to fix/mesh
 cp ar3.5km.graph.info to fix/graphinfo
 ```
 
-### 3. Set up an rrfs-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
+# 3. Set up an rrfs-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
 #### 3.1. start from a template exp file, such as exp/exp.conus12km
 Set `MESH_NAME`, **`KEEPDATA=YES`** and other variables as needed and then use `setup_rocoto.py` to set up an experiment
 
@@ -45,7 +45,7 @@ cp static.nc $DEST/ar3.5km.static.nc
 cp ugwp_oro_data.nc $DEST/ar3.5km.ugwp_oro_data.nc
 ```
 
-### 4. Generate `invariant.nc`
+# 4. Generate `invariant.nc`
 #### 4.1. Modify files under `parm/`
 ```
 wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/streams.init_atmosphere.invariant

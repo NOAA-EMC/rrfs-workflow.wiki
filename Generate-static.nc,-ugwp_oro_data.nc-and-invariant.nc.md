@@ -21,8 +21,8 @@ Set `MESH_NAME`, **`KEEPDATA=YES`** and other variables as needed and then use `
 wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/streams.init_atmosphere.static
 wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/namelist.init_atmosphere.static
 cp streams.init_atmosphere.static streams.init_atmosphere
-vimdiff convection_permitting/namelist.init_atmosphere namelist.init_atmosphere.static
-        # modify config_geog_data_path, etc as needed
+vimdiff hrrrv5/namelist.init_atmosphere namelist.init_atmosphere.static
+        # modify config_geog_data_path, etc as needed, change hrrrv5 to other physics suite as needed.
 ```
 
 ### 3.3. Modify `scripts/exrrfs_ic.sh`

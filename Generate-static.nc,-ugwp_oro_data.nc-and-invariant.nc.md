@@ -62,8 +62,8 @@ NOTE: need to add the associated mesh name, vertical level (eg. `L60`) and exter
 # 5. Generate new bumploc NICAS files
 ### 5.1. Restore `parm/` changes made in previous steps
 ```
-cd parm
-git checkout .
+cd rrfs-workflow
+git checkout parm scripts
 ```
 ### 5.2. Prepare for the `jedivar` task
 ```

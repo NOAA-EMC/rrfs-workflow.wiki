@@ -14,7 +14,7 @@ Follow [this wiki page](https://github.com/NOAA-EMC/rrfs-workflow/wiki/generate-
 
 # 3. Set up an rrfs-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
 #### 3.1. start from a template exp file, such as exp/exp.conus12km
-Set `MESH_NAME`, **`KEEPDATA=YES`** and other variables as needed and then use `setup_rocoto.py` to set up an experiment
+Set `MESH_NAME`, **`KEEPDATA=YES`**, `COLDSTART_CYCS_DO_DA=true` and other variables as needed and then use `setup_rocoto.py` to set up an experiment
 
 #### 3.2. Modify files under `parm/`
 ```
@@ -72,4 +72,17 @@ Eg:
 ```
 cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
 cp invariant.nc $DEST/ar3.5km.invariant.nc_L60_GFS
+```
+
+# 5. Generate new bumploc NICAS files
+### 5.1. Restore parm/ changes made in previous steps
+```
+cd parm
+git checkout .
+```
+### 5.2. go to expdir, rewind the `ic` task and run the workflow up to the first jedivar task
+Be sure to turn on `COLDSTART_CYCS_DO_DA` to `true` in rrfs.xml
+```
+rwind 202405060000 ic
+bkg_rrun 202405060000
 ```

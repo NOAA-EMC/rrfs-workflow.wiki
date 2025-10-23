@@ -52,7 +52,7 @@ cp ugwp_oro_data.nc $DEST/ar3.5km.ugwp_oro_data.nc
 wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/streams.init_atmosphere.invariant
 wget https://raw.githubusercontent.com/guoqing-noaa/mesh_generation/refs/heads/main/namelist.init_atmosphere.invariant
 cp streams.init_atmosphere.invariant  streams.init_atmosphere
-vimdiff hrrrv5/namelist.init_atmosphere namelist.init_atmosphere.static
+vimdiff hrrrv5/namelist.init_atmosphere namelist.init_atmosphere.invariant
         # modify config_geog_data_path, etc as needed, change hrrrv5 to other physics suite as needed.
 ```
 

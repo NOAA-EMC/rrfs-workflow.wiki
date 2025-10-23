@@ -10,6 +10,7 @@ Copy the files to `rrfs-workflow/fix` as follows:
 cp ar3.5km.grid.nc to fix/mesh
 cp ar3.5km.graph.info to fix/graphinfo
 ```
+Follow [this wiki page](https://github.com/NOAA-EMC/rrfs-workflow/wiki/generate-new-partition-graphinfo-files) to generate graphinfo partition files to be used by `init_atmosphere`.
 
 # 3. Set up an rrfs-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
 #### 3.1. start from a template exp file, such as exp/exp.conus12km

@@ -17,10 +17,10 @@ tar -xvf cyc_noDA.tar
 rm cyc_noDA.tar
 ```
 
-Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0) and [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
+Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0), [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0) and [SURFRAD](https://docs.google.com/document/d/1zc9M1WKRIyR8z7a56ROhiWTPCbF5zg0HGXsSDBl0tCw/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
 The following steps are examples for the verification of the above experiment (be sure to replace it with your experiment name).
 
-### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl` `retro2.pl` `gen_retro_acars_stats3.pl`
+### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl` `retro2.pl` `gen_retro_acars_stats3.pl`, `gen_surfrad.sh`
 You will need to provide the start and end epochs (or start and end seconds since a base epoch) for the PERL script.   
 The base epoch used here is `January 1, 1970, at 00:00:00 UTC`.  
 To compute the correct epochs for your retro, follow the examples here:
@@ -57,7 +57,11 @@ cp fcst_lens_template ${expName}_fcst_lens
 ./gen_retro_acars_stats3.pl ${expName} 1714953600 1715554800 37 1
 ./load_acars_model_data_retro2.pl
 
-
+max_forecast_hours=12
+cd ~role.amb-verif/surfrad3/retro
+ln -snf ${retroDIR} ${expName}
+cd ..
+./gen_surfrad.sh 1714953600 1715554800 1 ${max forecast hours} ${expName}
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website
@@ -65,8 +69,9 @@ cp fcst_lens_template ${expName}_fcst_lens
 ~/mats_metadata/update_metadata_upperair.py  ${expName}
 ~/mats_metadata/update_metadata_surface.py  ${expName}
 ~/mats_metadata/update_metadata_aircraft.py ${expName}
+~/mats_metadata/update_metadata_surfrad.py ${expName}
 ```
-and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/upperair/refreshMetadata)  and [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/surface/refreshMetadata)
+and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/upperair/refreshMetadata), [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/surface/refreshMetadata) and [https://gsl.noaa.gov/mats/surfrad/refreshMetadata](https://gsl.noaa.gov/mats/surfrad/refreshMetadata)
   
 Now you should be able to see your experiment name in the https://gsl.noaa.gov/mats/ data source drop-down list.
 

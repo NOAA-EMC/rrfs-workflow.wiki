@@ -17,7 +17,7 @@ tar -xvf cyc_noDA.tar
 rm cyc_noDA.tar
 ```
 
-Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0), [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0) and [SURFRAD](https://docs.google.com/document/d/1zc9M1WKRIyR8z7a56ROhiWTPCbF5zg0HGXsSDBl0tCw/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
+Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0), [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0), [SURFRAD](https://docs.google.com/document/d/1zc9M1WKRIyR8z7a56ROhiWTPCbF5zg0HGXsSDBl0tCw/edit?tab=t.0), and [MRMS QPE](https://docs.google.com/document/d/1zDURN0S0ndTcRadMIogfpCTOPGCrSswdE6o2oIXOfhw/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
 The following steps are examples for the verification of the above experiment (be sure to replace it with your experiment name).
 
 ### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl` `retro2.pl` `gen_retro_acars_stats3.pl`, `gen_surfrad.sh`
@@ -71,7 +71,8 @@ cd ..
 ~/mats_metadata/update_metadata_aircraft.py ${expName}
 ~/mats_metadata/update_metadata_surfrad.py ${expName}
 ```
-and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.noaa.gov/mats/upperair/refreshMetadata), [https://gsl.noaa.gov/mats/surface/refreshMetadata](https://gsl.noaa.gov/mats/surface/refreshMetadata) and [https://gsl.noaa.gov/mats/surfrad/refreshMetadata](https://gsl.noaa.gov/mats/surfrad/refreshMetadata)
+and then visit the following urls to refresh corresponding MATS metadata:    
+[UpperAir](https://gsl.noaa.gov/mats/upperair/refreshMetadata), [Surface](https://gsl.noaa.gov/mats/surface/refreshMetadata), [SURFRAD](https://gsl.noaa.gov/mats/surfrad/refreshMetadata) and [MRMS QPE](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
   
 Now you should be able to see your experiment name in the https://gsl.noaa.gov/mats/ data source drop-down list.
 

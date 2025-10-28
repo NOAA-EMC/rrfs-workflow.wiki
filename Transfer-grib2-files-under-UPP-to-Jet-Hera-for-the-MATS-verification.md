@@ -57,11 +57,11 @@ cp fcst_lens_template ${expName}_fcst_lens
 ./gen_retro_acars_stats3.pl ${expName} 1714953600 1715554800 37 1
 ./load_acars_model_data_retro2.pl
 
-max_forecast_hours=12
+set max_forecast_hours=12
 cd ~role.amb-verif/surfrad3/retro
 ln -snf ${retroDIR} ${expName}
 cd ..
-./gen_surfrad.sh 1714953600 1715554800 1 ${max forecast hours} ${expName}
+./gen_surfrad.sh 1714953600 1715554800 1 ${max_forecast_hours} ${expName}
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website
@@ -76,4 +76,5 @@ and then visit [https://gsl.noaa.gov/mats/upperair/refreshMetadata](https://gsl.
 Now you should be able to see your experiment name in the https://gsl.noaa.gov/mats/ data source drop-down list.
 
 ### 6. Log your experiment in the [RRFSv2 retro Google sheet](https://docs.google.com/spreadsheets/d/1BQRlMFAzUbW98YyZILTKPQAeePOTJL6s5PX4rKzhq0o/edit?gid=1924288146#gid=1924288146) if you have not done so.
-FYI, here is the [RRFSv2 retro main documentation](https://docs.google.com/document/d/1IAMoSHkFEoe9_bAqSglz5AvABg-B90fjJu2qqrDF3Og/edit?tab=t.b4se14r5zy6e)
+FYI, here is the MAIN google sheet [RRFSv2 retro Google sheet](https://docs.google.com/spreadsheets/d/1BQRlMFAzUbW98YyZILTKPQAeePOTJL6s5PX4rKzhq0o/edit?gid=1924288146#gid=1924288146)
+and here is the [RRFSv2 retro planning documentation](https://docs.google.com/document/d/1IAMoSHkFEoe9_bAqSglz5AvABg-B90fjJu2qqrDF3Og/edit?tab=t.b4se14r5zy6e)

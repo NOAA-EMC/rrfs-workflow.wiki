@@ -17,7 +17,7 @@ tar -xvf cyc_noDA.tar
 rm cyc_noDA.tar
 ```
 
-Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0), [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0), [SURFRAD](https://docs.google.com/document/d/1zc9M1WKRIyR8z7a56ROhiWTPCbF5zg0HGXsSDBl0tCw/edit?tab=t.0), and [MRMS QPE](https://docs.google.com/document/d/1zDURN0S0ndTcRadMIogfpCTOPGCrSswdE6o2oIXOfhw/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
+Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0), [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0), [SURFRAD](https://docs.google.com/document/d/1zc9M1WKRIyR8z7a56ROhiWTPCbF5zg0HGXsSDBl0tCw/edit?tab=t.0), [C&V(ceiling and visibility)](https://docs.google.com/document/d/1UCZ7_dJYNkpKVdiaXVlUqUvveWHkR5EfDvFvKnpXoQM/edit?tab=t.0), and [MRMS QPE](https://docs.google.com/document/d/1zDURN0S0ndTcRadMIogfpCTOPGCrSswdE6o2oIXOfhw/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
 The following steps are examples for the verification of the above experiment (be sure to replace it with your experiment name).
 
 ### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl` `retro2.pl` `gen_retro_acars_stats3.pl`, `gen_surfrad.sh`
@@ -37,31 +37,48 @@ sudo su - role.amb-verif
 
 set retroDIR="/lfs6/BMC/wrfruc/gge/MATS_verification/cyc_noDA"
 set expName="RRFSv2_conus_12km_ret_May2024_my_exp_name"
+set start_epoch=1714953600
+set end_epoch=1715554800
 
 cd  ~role.amb-verif/RR_uaverif/RR_retro
 ln -snf ${retroDIR}  ${expName}
 cd  ..
-process_retro4.pl  ${expName}  1714953600  1715554800  FW-to-Wobus  1
+process_retro4.pl  ${expName}  ${start_epoch} ${end_epoch}  FW-to-Wobus  1
 
 
 cd ~role.amb-verif/ruc_madis_surface/RR_retro
 ln -snf ${retroDIR}  ${expName}
 cd ..
-retro2.pl  ${expName}  1714953600  1715554800  1   
+retro2.pl  ${expName}  ${start_epoch} ${end_epoch}  1   
 
 
 cd ~role.amb-verif/acars_RR/retro_runs
 ln -snf ${retroDIR} ${expName}
 cd ..
 cp fcst_lens_template ${expName}_fcst_lens
-./gen_retro_acars_stats3.pl ${expName} 1714953600 1715554800 37 1
+./gen_retro_acars_stats3.pl ${expName} ${start_epoch} ${end_epoch} 37 1
 ./load_acars_model_data_retro2.pl
+
+
+/home/role.amb-verif/ceiling/get_ceil_obs_retro.pl ${start_epoch} ${end_epoch}
+cd /home/role.amb-verif/ceiling/retro_data
+ln -snf ${retroDIR} ${expName}
+cd ..
+./ceil_driver_retro.pl ${expName} ${start_epoch} ${end_epoch} 1
+#./ceil_driver_retro_exp_diag.pl ${expName} ${start_epoch} ${end_epoch} 1  #experimental ceiling diagnostic #1
+#./ceil_driver_retro_exp_diag2.pl ${expName} ${start_epoch} ${end_epoch} 1 #experimental ceiling diagnostic #2
+
+/home/role.amb-verif/visibility/get_vis_obs_retro.pl ${start_epoch} ${end_epoch}
+cd /home/role.amb-verif/visibility/retro_data
+ln -snf ${retroDIR} ${expName}
+cd ..
+./retro_driver.tcsh ${expName} ${start_epoch} ${end_epoch} 1
 
 set max_forecast_hours=12
 cd ~role.amb-verif/surfrad3/retro
 ln -snf ${retroDIR} ${expName}
 cd ..
-./gen_surfrad.sh 1714953600 1715554800 1 ${max_forecast_hours} ${expName}
+./gen_surfrad.sh ${start_epoch} ${end_epoch} 1 ${max_forecast_hours} ${expName}
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website
@@ -70,9 +87,11 @@ cd ..
 ~/mats_metadata/update_metadata_surface.py  ${expName}
 ~/mats_metadata/update_metadata_aircraft.py ${expName}
 ~/mats_metadata/update_metadata_surfrad.py ${expName}
+~/mats_metadata/update_metadata_visibility.py ${expName}
+~/mats_metadata/update_metadata_ceiling.py ${expName}
 ```
 and then visit the following urls to refresh corresponding MATS metadata:    
-[UpperAir](https://gsl.noaa.gov/mats/upperair/refreshMetadata), [Surface](https://gsl.noaa.gov/mats/surface/refreshMetadata), [SURFRAD](https://gsl.noaa.gov/mats/surfrad/refreshMetadata) and [MRMS QPE](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
+[UpperAir](https://gsl.noaa.gov/mats/upperair/refreshMetadata), [Surface](https://gsl.noaa.gov/mats/surface/refreshMetadata), [SURFRAD](https://gsl.noaa.gov/mats/surfrad/refreshMetadata), [C&V](https://gsl.noaa.gov/mats/ceil-vis/refreshMetadata) and [MRMS QPE](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)
   
 Now you should be able to see your experiment name in the https://gsl.noaa.gov/mats/ data source drop-down list.
 

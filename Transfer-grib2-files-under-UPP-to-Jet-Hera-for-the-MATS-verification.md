@@ -40,18 +40,22 @@ set expName="RRFSv2_conus_12km_ret_May2024_my_exp_name"
 set start_epoch=1714953600
 set end_epoch=1715554800
 
+
+# Upper Air Radiosonde
 cd  ~role.amb-verif/RR_uaverif/RR_retro
 ln -snf ${retroDIR}  ${expName}
 cd  ..
 process_retro4.pl  ${expName}  ${start_epoch} ${end_epoch}  FW-to-Wobus  1
 
 
+# Surface
 cd ~role.amb-verif/ruc_madis_surface/RR_retro
 ln -snf ${retroDIR}  ${expName}
 cd ..
 retro2.pl  ${expName}  ${start_epoch} ${end_epoch}  1   
 
 
+# Aircraft
 cd ~role.amb-verif/acars_RR/retro_runs
 ln -snf ${retroDIR} ${expName}
 cd ..
@@ -60,6 +64,15 @@ cp fcst_lens_template ${expName}_fcst_lens
 ./load_acars_model_data_retro2.pl
 
 
+# SURFRAD
+set max_forecast_hours=12
+cd ~role.amb-verif/surfrad3/retro
+ln -snf ${retroDIR} ${expName}
+cd ..
+./gen_surfrad.sh ${start_epoch} ${end_epoch} 1 ${max_forecast_hours} ${expName}
+
+
+# Ceiling
 /home/role.amb-verif/ceiling/get_ceil_obs_retro.pl ${start_epoch} ${end_epoch}
 cd /home/role.amb-verif/ceiling/retro_data
 ln -snf ${retroDIR} ${expName}
@@ -68,17 +81,13 @@ cd ..
 #./ceil_driver_retro_exp_diag.pl ${expName} ${start_epoch} ${end_epoch} 1  #experimental ceiling diagnostic #1
 #./ceil_driver_retro_exp_diag2.pl ${expName} ${start_epoch} ${end_epoch} 1 #experimental ceiling diagnostic #2
 
+
+# Visibility
 /home/role.amb-verif/visibility/get_vis_obs_retro.pl ${start_epoch} ${end_epoch}
 cd /home/role.amb-verif/visibility/retro_data
 ln -snf ${retroDIR} ${expName}
 cd ..
 ./retro_driver.tcsh ${expName} ${start_epoch} ${end_epoch} 1
-
-set max_forecast_hours=12
-cd ~role.amb-verif/surfrad3/retro
-ln -snf ${retroDIR} ${expName}
-cd ..
-./gen_surfrad.sh ${start_epoch} ${end_epoch} 1 ${max_forecast_hours} ${expName}
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website

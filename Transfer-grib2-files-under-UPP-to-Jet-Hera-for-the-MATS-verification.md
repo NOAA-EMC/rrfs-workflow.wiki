@@ -20,8 +20,8 @@ rm cyc_noDA.tar
 Follow the [Upper Air/ RAOBs](https://docs.google.com/document/d/1BD1FMEAItqOOnbNIufdJPze_TixtLnj2oRqs_K8HxEg/edit?tab=t.0), [surface](https://docs.google.com/document/d/1JKOkB9kZh8L30aVCfL-U3Dp5x28nGgQk9Ov4ovj7Ux4/edit?tab=t.0), [Upper Air/ AMDAR](https://docs.google.com/document/d/1BNJIe5CLYXQ1PA37sASKVHnpRcHS2V1GAe4kq5GgXtU/edit?tab=t.0), [SURFRAD](https://docs.google.com/document/d/1zc9M1WKRIyR8z7a56ROhiWTPCbF5zg0HGXsSDBl0tCw/edit?tab=t.0), [C&V(ceiling and visibility)](https://docs.google.com/document/d/1UCZ7_dJYNkpKVdiaXVlUqUvveWHkR5EfDvFvKnpXoQM/edit?tab=t.0), and [MRMS QPE](https://docs.google.com/document/d/1zDURN0S0ndTcRadMIogfpCTOPGCrSswdE6o2oIXOfhw/edit?tab=t.0) instructions to generate verification statistics and load them into the MATS system.   
 The following steps are examples for the verification of the above experiment (be sure to replace it with your experiment name).
 
-### 4. Sudo to `role.amb-verif`, create link, and run `process_retro4.pl` `retro2.pl` `gen_retro_acars_stats3.pl`, `gen_surfrad.sh`
-You will need to provide the start and end epochs (or start and end seconds since a base epoch) for the PERL script.   
+### 4. Sudo to `role.amb-verif`, enter corresponding directories, create links, and then run verification scripts.
+You will need to provide the start and end epochs (or start and end seconds since a base epoch) for the scripts.   
 The base epoch used here is `January 1, 1970, at 00:00:00 UTC`.  
 To compute the correct epochs for your retro, follow the examples here:
 ```

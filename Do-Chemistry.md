@@ -20,6 +20,6 @@ vi config_resources/config.chemistry # double check chemistry related variables 
 ``` 
 **NOTE**:  
 1. `DO_IODA`,`DO_JEDI`,`DO_CYC` are `true` by default in exp files, but overrode to `false` in `config_resources/config.chemistry`. If doing chemistry DA, one needs to change them back to `true` in config.chemistry.    
-2. If one wants to modify `CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH`, they should be modified in `config_resources/config.chemistry`. This strategy is to provide a working chemistry workflow out-of-the-box.
+2. If one wants to modify `CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH`, they should be modified in `config_resources/config.chemistry`. This strategy is to ensure we have a working chemistry workflow out-of-the-box with minimum changes.
 
 The other steps are the same as running regular RRFS experiments documented [here](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)

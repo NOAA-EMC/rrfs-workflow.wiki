@@ -20,12 +20,12 @@ Set up top-level options for an experiment, such as directories, `VERSION`, `TAG
 
 ### config.meshdep
 Set mesh dependent settings in this file
+
+### config.${MACHINE}
+Define high-level common machine-dependent settings
     
 ### config.base
 Most default system settings go into this file
-
-### config.${MACHINE}
-Define machine-dependent settings
 
 ### config.realtime
 This file defines `DEADLINE` and `STARTTIME` for rocoto-based realtime runs, not needed by and does not affect NCO

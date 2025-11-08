@@ -25,6 +25,9 @@ vi config_resources/config.chemistry # double check chemistry related variables 
 The other steps are the same as running regular RRFS experiments documented [here](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
 
 # 3. Under the hood
-# 3.1 RAVE_DUMMY file
-This is usually found under `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc` for established meshes (such as conus12km, conus3km).    
-
+### 3.1 The RAVE_dummy file
+When RAVE emission file is not available, rrfs-workflow will use a RAVE_dummy file from `${COMINrrfs}/RAVE_dummy.nc`; if the dummy file is not available, the workflow will stop with an error.
+    
+One can link an existing one from other staged area or create a new one using the utility `workflow/ush/chem_create_rave_dummy.sh`    
+Usually, each different mesh has a corresponding RAVE_dummy file and it may be found at `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc`.    
+### 3.2 

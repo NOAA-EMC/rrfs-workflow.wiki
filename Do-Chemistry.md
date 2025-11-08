@@ -23,3 +23,8 @@ vi config_resources/config.chemistry # double check chemistry related variables 
 2. If one wants to modify `CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH`, they should be modified in `config_resources/config.chemistry`. This strategy is to ensure we have a working chemistry workflow out-of-the-box with minimum changes.
 
 The other steps are the same as running regular RRFS experiments documented [here](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
+
+# 3. Under the hood
+# 3.1 RAVE_DUMMY file
+This is usually found under `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc` for established meshes (such as conus12km, conus3km).    
+

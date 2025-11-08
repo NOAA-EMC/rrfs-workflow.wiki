@@ -7,7 +7,7 @@ GIT_LFS_SKIP_SMUDGE=1 git clone -b rrfs-mpas-jedi --recursive https://github.com
 cd rrfs-workflow/sorc
 ./build.all chem noda
 ```
-Note: If doing chemistry data assimilation, one needs to build as `./build.all chem`
+**Note**: If doing chemistry data assimilation, one needs to build as `./build.all chem`
 
 # 2. Setup and run experiments:
 Example:

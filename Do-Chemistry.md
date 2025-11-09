@@ -40,8 +40,15 @@ Usually, one mesh only needs a corresponding RAVE_dummy file and most times it m
 ### 3.2 Specify chemistry emission groups
 One can set what groups to be included in the workflow by configuring the `CHME_GROUPS` variable in `config_resources/config.chemistry`:    
 Examples:
-````
+```
 CHEM_GROUPS="smoke" 
 CHEM_GROUPS="smoke, dust"
 CHEM_GROUPS="smoke, anthro, pollen, dust, rwc"
+```
+### 3.3 Staged Chemistry input data
+```
+Hera/Ursa: /scratch4/BMC/acomp/cheMPAS-Fire/input
+Jet: /scratch4/BMC/acomp/cheMPAS-Fire/input
+   and realtime raw RAVE data: /public/data/grids/nesdis/3km_fire_emissions
+Gaea: /gpfs/f6/drsa-fire3/world-shared/cheMPAS-Fire/input
 ```

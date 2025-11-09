@@ -19,7 +19,7 @@ vi config_resources/config.chemistry # double check chemistry related variables 
 ./setup_rocotpy.py exp.conus12km
 ``` 
 **NOTE**:  
-1. Lots of variables should be modified in `config_resources/config.chemistry`, such as `CYC_INTERVAL, CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH, etc`. The settings in config.chemistry will override the corresponding settings in the exp file.    
+1. Lots of variables should be modified in `config_resources/config.chemistry`, such as `CYC_INTERVAL, CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH, ACCOUNT, etc`. The settings in config.chemistry will override the corresponding settings in the exp file.    
 We adopt this strategy so that one can run the chemistry workflow out-of-the-box with minimum changes.  
 
 2. The default setting does NOT do data assimilation.    

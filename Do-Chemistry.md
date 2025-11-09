@@ -37,4 +37,11 @@ One can link an existing RAVE_dummy file from other staged area; or one may crea
     
 Usually, one mesh only needs a corresponding RAVE_dummy file and most times it may be found at `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc`.    
 
-### 3.2 
+### 3.2 Specify chemistry emission groups
+One can set what groups to be included in the workflow by configuring the `CHME_GROUPS` variable in `config_resources/config.chemistry`:    
+Examples:
+````
+CHEM_GROUPS="smoke" 
+CHEM_GROUPS="smoke, dust"
+CHEM_GROUPS="smoke, anthro, pollen, dust, rwc"
+```

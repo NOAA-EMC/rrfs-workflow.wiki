@@ -35,7 +35,7 @@ When RAVE emission file is not available, rrfs-workflow will try to find a RAVE_
     
 One can link an existing RAVE_dummy file from other staged area; or one may create a new dummy file from an RAVE emission file under the `prep_chem` run directory using the utility `workflow/ush/chem_create_rave_dummy.sh`.    
     
-Usually, one mesh only needs a corresponding RAVE_dummy file and most times it may be found at `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc`.    
+Usually, one mesh only needs one corresponding RAVE_dummy file and most times it may be found at `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc`.    
 
 ### 3.2 Specify chemistry emission groups
 One can set what groups to be included in the workflow by configuring the `CHME_GROUPS` variable in `config_resources/config.chemistry`:    

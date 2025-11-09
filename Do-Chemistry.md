@@ -27,6 +27,8 @@ Although `DO_IODA`,`DO_JEDI`,`DO_CYC` are set to `true` by default in exp files,
 
 The other procedures/steps are the same as running regular RRFS experiments in this documentation [link](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
 
+3. In the testing/debugging stage, one can add `export RETRO_CYCLETHROTTLE=1`, `export KEEPDATA=YES` in the exp file to help with the process.
+
 # 3. Under the hood
 ### 3.1 The RAVE_dummy file
 When RAVE emission file is not available, rrfs-workflow will try to find a RAVE_dummy file from `${COMINrrfs}/RAVE_dummy.nc`; if the dummy file is not available, the workflow will stop with an error.

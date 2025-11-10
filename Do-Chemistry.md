@@ -25,15 +25,17 @@ We adopt this strategy so that one can run the chemistry workflow out-of-the-box
 2. The default setting does NOT do data assimilation.    
 Although `DO_IODA`,`DO_JEDI`,`DO_CYC` are set to `true` by default in exp files, they are overrode to `false` in `config_resources/config.chemistry`. So if one wants to chemistry DA, one needs to change them back to `true` in config.chemistry.   
 
-The other procedures/steps are the same as running regular RRFS experiments in this documentation [link](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
-
 3. In the testing/debugging stage, one can add `export RETRO_CYCLETHROTTLE=1`, `export KEEPDATA=YES` in the exp file to help with the process.
+
+The other procedures/steps are the same as running regular RRFS experiments in this documentation [link](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
 
 # 3. Under the hood
 ### 3.1 The RAVE_dummy file
 When RAVE emission file is not available, rrfs-workflow will try to find a RAVE_dummy file from `${COMINrrfs}/RAVE_dummy.nc`; if the dummy file is not available, the workflow will stop with an error.
     
-One can link an existing RAVE_dummy file from other staged area; or one may create a new dummy file from an RAVE emission file under the `prep_chem` run directory using the utility `workflow/ush/chem_create_rave_dummy.sh`.    
+`setup_rocoto.py` will try to find a RAVE_dummy file from `${CHEM_INPUT}` and link it to `${COMINrrfs}/RAVE_dummy.nc`. One can create/replace this link with an appropriate RAVE_dummy file after the exp setup.
+
+One can create a new dummy file from an RAVE emission file under the `prep_chem` run directory using the utility `workflow/ush/chem_create_rave_dummy.sh`.    
     
 Usually, one mesh only needs one corresponding RAVE_dummy file and most times it may be found at `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc`.    
 

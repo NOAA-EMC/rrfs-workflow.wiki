@@ -1,4 +1,4 @@
-Most steps follow the same instructions as regular rrfs-workflow with some steps have some special options or configurations.    
+Most steps follow the same instructions as regular rrfs-workflow with some special options or configurations at some steps.    
 
 # 1. Build
 ```

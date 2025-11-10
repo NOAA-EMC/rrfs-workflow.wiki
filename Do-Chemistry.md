@@ -48,7 +48,7 @@ CHEM_GROUPS="smoke, anthro, pollen, dust, rwc"
 ### 3.3 Staged Chemistry input data
 ```
 Hera/Ursa: /scratch4/BMC/acomp/cheMPAS-Fire/input
-Jet: /scratch4/BMC/acomp/cheMPAS-Fire/input
+Jet: /lfs6/BMC/rtwbl/cheMPAS-Fire/input
    and realtime raw RAVE data: /public/data/grids/nesdis/3km_fire_emissions
 Gaea: /gpfs/f6/drsa-fire3/world-shared/cheMPAS-Fire/input
 ```

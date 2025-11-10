@@ -16,7 +16,7 @@ cd workflow
 cp exp/exp.conus12km exp.conus12km
 vi exp.conus12km # set DO_CHEMISTRY=true; modify EXP_NAME, OPSROOT, RETRO_PERIOD and others as needed.
 vi config_resources/config.chemistry # double check chemistry related variables are set correctly
-./setup_rocotpy.py exp.conus12km
+./setup_rocoto.py exp.conus12km
 ``` 
 **NOTE**:  
 1. Lots of variables should be modified in `config_resources/config.chemistry`, such as `CYC_INTERVAL, CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH, ACCOUNT, etc`. The settings in config.chemistry will override the corresponding settings in the exp file.    

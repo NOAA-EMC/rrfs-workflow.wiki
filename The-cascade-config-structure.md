@@ -18,17 +18,20 @@ export WALLTIME_FCST=${WALLTIME_FCST:-"00:50:00"}
 ### exp.setup
 Set up top-level options for an experiment, such as directories, `VERSION`, `TAG`, days for a realtime run or retro period for a retro run.   
 
-### config.meshdep
-Set mesh dependent settings in this file
-
 ### config.${MACHINE}
 Define high-level common machine-dependent settings
-    
+
+### config.meshdep
+Set mesh dependent settings in this file
+   
 ### config.base
 Most default system settings go into this file
 
 ### config.realtime
 This file defines `DEADLINE` and `STARTTIME` for rocoto-based realtime runs, not needed by and does not affect NCO
+
+### config.chemistry
+This config file provides a centralized location to configure options for chemistry applications. Some settings can be reconfigured in this file to meet the chemistry need. This file takes effect only when `DO_CHMISTRY` is set to `true` in the exp file. 
 
 ### config.override
 This file is optional and will NOT be included in rrfs-workflow. But users can link their own `config.override` to `workflow/config_resources` and `setup_rocoto.py` will use all variables in this file to override their previous settings. This file is useful for running other meshes not maintained by the authoritative rrfs-workflow (such as ar3.5km, ea5km, eu12km, etc)

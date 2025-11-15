@@ -1,7 +1,7 @@
 # The config cascade structure
 Use a cascade structure to separate concerns so that a task/job only need to define required environmental variables in runtime
 
-`   config.${MACHINE} -> config.meshdep -> config.base -> [config.chemistry if do_chemistry] -> [config.realtime if it is a realtime run] -> [config.override if exists]`   
+`   config.${MACHINE} -> config.meshdep -> config.base -> [config.realtime if it is a realtime run] -> [config.chemistry if do_chemistry] -> [config.override if exists]`   
 **NOTE**:  
 1. `[ ]` means optional
 2. Many resource-related configurations (queue/account,etc) are only visible in the workflow setup process and are not needed in runtime

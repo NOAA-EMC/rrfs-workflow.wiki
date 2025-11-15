@@ -34,4 +34,34 @@ This file defines `DEADLINE` and `STARTTIME` for rocoto-based realtime runs, not
 This config file provides a centralized location to configure options for chemistry applications. Some settings can be reconfigured in this file to meet the chemistry need. This file takes effect only when `DO_CHMISTRY` is set to `true` in the exp file. 
 
 ### config.override
-This file is optional and will NOT be included in rrfs-workflow. But users can link their own `config.override` to `workflow/config_resources` and `setup_rocoto.py` will use all variables in this file to override their previous settings. This file is useful for running other meshes not maintained by the authoritative rrfs-workflow (such as ar3.5km, ea5km, eu12km, etc)
+This file is optional and will NOT be included in rrfs-workflow. But users can link their own `config.override` to `workflow/config_resources` and `setup_rocoto.py` will use all variables in this file to override their previous settings. This file is useful for running other meshes not maintained by the authoritative rrfs-workflow (such as ar3.5km, ea5km, eu12km, etc).   
+
+Users who use `config.override` are expected to understand the cascade config structure and use it carefully to avoid unexpected results. Especially, don't override top-level variables, such as `EXP_NAME, EXPDIR, COMROOT, NET, VERSION, RUN, TAG, WGF, DO_ENSEMBLE, etc`, which should be configured in the exp files. Also, if a variable is used to define other variables in the exp file, all related variables should be overwritten.     
+
+Here is an example `config.override` used to run RRFSv1 initialized experiments:
+```
+#!/usr/bin/env bash
+export ZETA_LEVELS="L60.txt"
+
+export IC_OFFSET=0
+export LBC_OFFSET=0
+export LBC_LENGTH=24
+
+export LBC_UNGRIB_GROUP_TOTAL_NUM=6
+export LBC_GROUP_TOTAL_NUM=2
+export WALLTIME_UNGRIB_LBC="1:30:00"
+
+export RETRO_PERIOD="2025111418-2025111418"
+export LBC_CYCS="00"
+export COLDSTART_CYCS="00"
+
+export IC_EXTRN_MDL_NAME="RRFS"
+export IC_EXTRN_MDL_NAME_PATTERN="rrfs.@Y@m@d/@H/rrfs.t@Hz.natlev.3km.ffHHH.na.grib2"
+export IC_EXTRN_MDL_NAME_PATTERN_B=""
+export LBC_EXTRN_MDL_NAME=${IC_EXTRN_MDL_NAME}
+export LBC_EXTRN_MDL_NAME_PATTERN=${IC_EXTRN_MDL_NAME_PATTERN}
+export LBC_EXTRN_MDL_NAME_PATTERN_B=${IC_EXTRN_MDL_NAME_PATTERN_B}
+
+export IC_EXTRN_MDL_BASEDIR="/scratch4/BMC/rtrr/RRFS2_RETRO_DATA/Nov2025/RRFS"
+export LBC_EXTRN_MDL_BASEDIR=${IC_EXTRN_MDL_BASEDIR}
+```

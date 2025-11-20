@@ -19,7 +19,7 @@ Set `MESH_NAME`, **`KEEPDATA=YES`**, `COLDSTART_CYCS_DO_DA=true` and other varia
 #### 3.2. Prepare for the `ic` task
 Run the following commands to update `namelist.init_atmosphere`, `streams.init_atmosphere` and `exrrfs_ic.sh`
 ```
-cd workflow/ush/prep_for_mesh_fixes
+cd workflow/tools/prep_for_mesh_fixes
 static.sh
 ```
 
@@ -41,7 +41,7 @@ Note: need to add the associated mesh name (e.g. `ar3.5km`)
 # 4. Generate `invariant.nc`
 #### 4.1. Prepare for the `ic` task
 ```
-cd workflow/ush/prep_for_mesh_fixes
+cd workflow/tools/prep_for_mesh_fixes
 invariant.sh
 ```
 
@@ -67,7 +67,7 @@ git checkout parm scripts
 ```
 ### 5.2. Prepare for the `jedivar` task
 ```
-cd workflow/ush/prep_for_mesh_fixes
+cd workflow/tools/prep_for_mesh_fixes
 bumploc.sh
 ```
 

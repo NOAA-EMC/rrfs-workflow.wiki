@@ -5,9 +5,11 @@ Most steps follow the same instructions as regular rrfs-workflow with some speci
 which git-lfs 2>/dev/null ||  module load git-lfs
 GIT_LFS_SKIP_SMUDGE=1 git clone -b rrfs-mpas-jedi --recursive https://github.com/NOAA-EMC/rrfs-workflow
 cd rrfs-workflow/sorc
-./build.all chem noda
+./build.all noda
 ```
-**NOTE**: If doing chemistry data assimilation, one needs to build as `./build.all chem`
+**NOTE**:  
+- If doing chemistry data assimilation, one needs to remove the `no_da` option and build as `./build.all`
+- If one want to do more chemistry species beyond smoke/dust, one needs to add the `chem` option and build as `./build.all chem noda`
 
 # 2. Setup and run experiments:
 Example:
@@ -16,11 +18,14 @@ cd workflow
 cp exp/exp.conus12km exp.conus12km
 vi exp.conus12km # set DO_CHEMISTRY=true; modify EXP_NAME, OPSROOT, RETRO_PERIOD and others as needed.
 vi config_resources/config.chemistry # double check chemistry related variables are set correctly
+     # for realtime dev2 experiments, one only need to use the `exp.rt_jet_dv2` file and `config.chemistry` is not needed.
 ./setup_rocoto.py exp.conus12km
 ``` 
 **NOTE**:  
 1. Lots of variables should be modified in `config_resources/config.chemistry`, such as `CYC_INTERVAL, CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH, etc` and **`ACCOUNT`**. The settings in config.chemistry will override the corresponding settings in the exp file.    
-We adopt this strategy so that one can run the chemistry workflow out-of-the-box with minimum changes.  
+We adopt this strategy so that one can run the chemistry workflow out-of-the-box with minimum changes for retros.  
+
+For realtime dev2 experiments, no need to modify config.chemistry as all settings should be configured in `exp.rt_jet_dv2` and the `SOURCE_CONIFG_CHEMISTRY=false` setting in this file will tell `setup_rocoto.py` to skip `config.chemistry`. In most situations, `exp.rt_jet_dv2` can be used out-of-the-box.
 
 2. The default setting does NOT do data assimilation.    
 Although `DO_IODA`,`DO_JEDI`,`DO_CYC` are set to `true` by default in exp files, they are overrode to `false` in `config_resources/config.chemistry`. So if one wants to chemistry DA, one needs to change them back to `true` in config.chemistry.   

@@ -9,7 +9,7 @@ cd rrfs-workflow/sorc
 ```
 **NOTE**:  
 - If doing chemistry data assimilation, one needs to remove the `no_da` option and build as `./build.all`
-- If one want to do more chemistry species beyond smoke/dust, one needs to add the `chem` option and build as `./build.all chem noda`
+- If one want to do more chemistry species beyond smoke/dust, one needs to add the `chem` option and build as `./build.all chem noda`, which will clone the `cheMPAS-Fire/MPAS-Model` to replace the default MPAS-Model
 
 # 2. Setup and run experiments:
 Example:

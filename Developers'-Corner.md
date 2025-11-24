@@ -1,11 +1,7 @@
-### 1. exp.setup
-Setting the top level of options. Users can preempt some settings here.  
-NOTE: variables only needed in the workflow setup step and NOT needed in runtime will be dropped in the final copy of exp.setup under EXPDIR.
+### 1. Standard variables
+#### 1.1 The [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) has defined a set of variables. We should not change the meaning and usage of these variables and should not create new variables for anything covered by the NCO standard variables.
 
-### 2. Standard variables
-#### 2.1 The [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) has defined a set of variables. We should not change the meaning and usage of these variables and should not create new variables for anything covered by the NCO standard variables.
-
-#### 2.2 NCO variables relevant to non-NCO users:  
+#### 1.2 NCO variables:  
 _We try to understand these variables from our perspective. Correct us if not right_
     
 `NET`: A reserved variable in the NCO implementation standards, it is `rrfs` for the RRFS system and `rtma` for the 3DRTMA system.
@@ -32,7 +28,7 @@ _We try to understand these variables from our perspective. Correct us if not ri
     
 `KEEPDATA`: specifies whether or not the working directory should be kept upon the completion of a job.   
 
-#### 2.3 rrfs-workflow standard variables:
+#### 1.3 rrfs-workflow standard variables:
 `EXPDIR`:  The experiment directory which contains `rrfs.xml`, `exp.setup` and a `config/` directory   
 `VERSION`:  The system version number    
 `MACHINE`:  The machine name, such as `jet``hera`, `orion`, `hercules`, all in lower cases    
@@ -41,17 +37,17 @@ _We try to understand these variables from our perspective. Correct us if not ri
 `OBSINprepbufr`: the location of incoming prepbufr files   
 `ENS_INDEX`: the ensemble index of a task. If this variable exists in runtime, it means this run is for one of the ensembles.
 
-### 3. tips
-#### 3.1 `export FCST_ONLY=${FCST_ONLY:-false}`
+### 2. tips
+#### 2.1 `export FCST_ONLY=${FCST_ONLY:-false}`
 If `FCST`_ONLY is exported before this line, it will take the predefined values; otherwise, it will take a default value of `false`.    
 
-#### 3.2 Get `PDY` or `cyc` from `CDATE` 
+#### 2.2 Get `PDY` or `cyc` from `CDATE` 
 ```
 CDATE="2024052700"
 PDY=${CDATE:0:8}  # eg: 20240527
 cyc=${CDATE:8:2}  # eg: 00
 ```
-#### 3.3 Find previous or next few cycles - `NDATE`
+#### 2.3 Find previous or next few cycles - `NDATE`
 `NDATE` should be used if one wants to find the previous or next few cycles. This is more robust than coding a `date` script individually.  
 ```
 source ${HOMErrfs}/workflow/ush/load_prod_util.sh
@@ -59,27 +55,21 @@ ${NDATE} 003 2024052700  # result: 2024052703
 ${NDATE} -003 2024052700 # result: 2024052621
 ```
 
-### 4. coordinating the operation part and the develop part
+### 3. coordinating the operation part and the develop part
 For differences between the operation and develop part, check [this link](https://github.com/NOAA-EMC/rrfs-workflow/issues/437)  
     
 To accommodate those differences, the following measures are considered:   
     
-4.1. side loading for non-NCO tasks, such as clean, archive, graphics. They don't need J-jobs/ex-scripts and will be put under `util/sideload`.  
+3.1. side loading for non-NCO tasks, such as clean, archive, graphics. They don't need J-jobs/ex-scripts and will be put under `workflow/sideload`.  
     
-4.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `workflow/sideload/launch.sh` script is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
-    
-4.3. use `${cpreq}` to copy files/directories that are required for a job to function. In lots of situations, soft links work better at the develop stage, so the following line is added in `workflow/sideload/launch.sh` to tweak the `cpreq `command for `develop`:
-`export cpreq="ln -snf"`    
-    
-4.4 Use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
+3.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `workflow/sideload/launch.sh` script is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
+   
+3.3 We use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
  `cp -rpL fix fix2; rm -rf fix; mv fix2 fix`  
 will make a hard copy of fix files needed for `operation`    
     
-4.5. In order to separate concerns and only export required environmental variables for a task at runtime, a cascade config structure will be adopted. Resource configuration (such as `ACCOUNT, QUEUE, PARTITION, RESERVATION, NODES, WALLTIME, NATIVE, MEMORY
+3.4. In order to separate concerns and only export required environmental variables for a task at runtime, a cascade config structure will be adopted. Resource configuration (such as `ACCOUNT, QUEUE, PARTITION, RESERVATION, NODES, WALLTIME, NATIVE, MEMORY
 ` etc) are only needed in the experiment setup process and will be separated from the runtime configuration. [More detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/The-cascade-config-structure).  
-    
-4.6.  `exp.setup` or similar files under `workflow/exp` will be used to set up top-level variables for an experiment, such as directories, `VERSION, TAG`, days if it is a realtime run or retro period if it is a retro run. Users can also preempt some environmental variables here. These files are to facilitate quickly setting up a develop experiment (retro or realtime, different machines and different grids/resolutions). These files are not needed in `operation`  
-    
-4.7. The core of the workflow will only consider the NCO naming convention for all existing operational model products (such as gfs products, etc). However, the workflow will provide example link utilities under `workflow/ush` to use hard or soft links to convert users' specific naming conventions to match the NCO standard.  
+
 
 

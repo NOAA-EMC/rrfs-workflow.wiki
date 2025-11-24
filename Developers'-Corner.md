@@ -57,13 +57,13 @@ eg:
 if os.getenv('DO_CHEMISTRY', 'FALSE').upper() == "TRUE":
     dcTaskEnv['USE_EXTERNAL_CHEM'] = os.getenv('USE_EXTERNAL_CHEM_ICS', 'FALSE').upper()
 or
-<envar><name>USE_EXTERNAL_CHEM</name><value>true</value></envar>
+<envar><name>USE_EXTERNAL_CHEM</name><value>TRUE</value></envar>
 ```
 
 #### 2.4 `YES/NO` only applies to the `KEEPDATA` variable, which is an NCO rule.
 
 #### 2.5 In the bash scripts, we use `${var^^}` to convert inputs to the upper case
-We compare the converted cases to `TRUE/FALSE` or `YES/NO`. This makes the scripts more robust and a preferred way in rrfs-workflow.
+We compare the converted upper cases to `TRUE/FALSE` or `YES/NO`. This makes the scripts more robust and is a preferred way in rrfs-workflow.
 
 ### 3. tips
 #### 3.1 `export FCST_ONLY=${FCST_ONLY:-false}`

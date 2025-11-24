@@ -37,17 +37,45 @@ _We try to understand these variables from our perspective. Correct us if not ri
 `OBSINprepbufr`: the location of incoming prepbufr files   
 `ENS_INDEX`: the ensemble index of a task. If this variable exists in runtime, it means this run is for one of the ensembles.
 
-### 2. tips
-#### 2.1 `export FCST_ONLY=${FCST_ONLY:-false}`
+### 2. `TRUE/FALSE`, `true/false`, `True/False` and `YES/NO`
+#### 2.1 In the exp setup files and all config files, we follow the BASH rule to assign `true/false` to variables
+eg: 
+```
+export DO_IODA=true
+export DO_JEDI=true
+```
+
+#### 2.2 In the Python codes, we follow the Python rule to assign `True/False` to variables
+eg:
+```
+ metatask = True
+```
+
+#### 2.3 In the job cards (or rrfs.xml), we recommend using `TRUE/FALSE`
+eg:
+```
+if os.getenv('DO_CHEMISTRY', 'FALSE').upper() == "TRUE":
+    dcTaskEnv['USE_EXTERNAL_CHEM'] = os.getenv('USE_EXTERNAL_CHEM_ICS', 'FALSE').upper()
+or
+<envar><name>USE_EXTERNAL_CHEM</name><value>true</value></envar>
+```
+
+#### 2.4 `YES/NO` only applies to the `KEEPDATA` variable, which is an NCO rule.
+
+#### 2.5 In the bash scripts, we use `${var^^}` to convert inputs to the upper case
+We compare the converted cases to `TRUE/FALSE` or `YES/NO`. This makes the scripts more robust and a preferred way in rrfs-workflow.
+
+### 3. tips
+#### 3.1 `export FCST_ONLY=${FCST_ONLY:-false}`
 If `FCST`_ONLY is exported before this line, it will take the predefined values; otherwise, it will take a default value of `false`.    
 
-#### 2.2 Get `PDY` or `cyc` from `CDATE` 
+#### 3.2 Get `PDY` or `cyc` from `CDATE` 
 ```
 CDATE="2024052700"
 PDY=${CDATE:0:8}  # eg: 20240527
 cyc=${CDATE:8:2}  # eg: 00
 ```
-#### 2.3 Find previous or next few cycles - `NDATE`
+#### 3.3 Find previous or next few cycles - `NDATE`
 `NDATE` should be used if one wants to find the previous or next few cycles. This is more robust than coding a `date` script individually.  
 ```
 source ${HOMErrfs}/workflow/ush/load_prod_util.sh
@@ -55,20 +83,20 @@ ${NDATE} 003 2024052700  # result: 2024052703
 ${NDATE} -003 2024052700 # result: 2024052621
 ```
 
-### 3. coordinating the operation part and the develop part
+### 4. coordinating the operation part and the develop part
 For differences between the operation and develop part, check [this link](https://github.com/NOAA-EMC/rrfs-workflow/issues/437)  
     
 To accommodate those differences, the following measures are considered:   
     
-3.1. side loading for non-NCO tasks, such as clean, archive, graphics. They don't need J-jobs/ex-scripts and will be put under `workflow/sideload`.  
+4.1. side loading for non-NCO tasks, such as clean, archive, graphics. They don't need J-jobs/ex-scripts and will be put under `workflow/sideload`.  
     
-3.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `workflow/sideload/launch.sh` script is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
+4.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `workflow/sideload/launch.sh` script is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
    
-3.3 We use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
+4.3 We use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
  `cp -rpL fix fix2; rm -rf fix; mv fix2 fix`  
 will make a hard copy of fix files needed for `operation`    
     
-3.4. In order to separate concerns and only export required environmental variables for a task at runtime, a cascade config structure will be adopted. Resource configuration (such as `ACCOUNT, QUEUE, PARTITION, RESERVATION, NODES, WALLTIME, NATIVE, MEMORY
+4.4. In order to separate concerns and only export required environmental variables for a task at runtime, a cascade config structure will be adopted. Resource configuration (such as `ACCOUNT, QUEUE, PARTITION, RESERVATION, NODES, WALLTIME, NATIVE, MEMORY
 ` etc) are only needed in the experiment setup process and will be separated from the runtime configuration. [More detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/The-cascade-config-structure).  
 
 

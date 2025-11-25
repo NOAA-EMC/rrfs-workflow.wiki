@@ -141,9 +141,9 @@ if (( ${num1} >= ${num2} )); then
 
 36. Any file/directory preprocessing work or postprocessing work should be done in an ex-script or ush-script, not in a Python script. Python scripts should NOT be used to replace anything that can be easily done in BASH, such as linking files, copying files, creating directories, etc. Python scripts are only used to fulfill a function which is almost impossible in BASH. Python scripts accept an input (a variable or an input namelist) from BASH scripts and generate outputs (return texts or an output file) for BASH scripts to continue.
 
-37. `TRUE/FALSE`, `true/false`, `True/False` and `YES/NO`
-(1). Use `true/false` in the exp setup file and all config files, following the BASH rule
-(2). Use `True/False` for Python logical variables, following the Python rule.
-(3). Use `TRUE/FALSE` when passing environmental variables from job cards (or rrfs.xml) to runtime scripts.
-(4). `YES/NO` only applies to the `KEEPDATA` variable, which is an NCO rule
-(5). In the bash scripts, use `${var^^}` to convert inputs to the upper cases and then compare against `TRUE/FALSE` or `YES/NO`.
+37. `TRUE/FALSE`, `true/false`, `True/False` and `YES/NO`.    
+(1). Use `true/false` in the exp setup file and all config files, following the BASH rule.    
+(2). Use `True/False` for Python logical variables, following the Python rule.    
+(3). Use `TRUE/FALSE` when passing environmental variables from job cards (or rrfs.xml) to runtime scripts.    
+(4). `YES/NO` only applies to the `KEEPDATA` variable, which is an NCO rule.    
+(5). In the bash scripts, use `${var^^}` to convert inputs to the upper cases and then compare against `TRUE/FALSE` or `YES/NO`.    

@@ -1,12 +1,9 @@
-**-This is only a preliminary draft. A final version will be made available after the developers' inputs**   
-**-The "develop user" on this page refers to GSL/EMC users who don't run the workflow in the NCO production space**
-
-1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf) and the [BASH shell style guide](https://google.github.io/styleguide/shellguide.html#s9-conclusion).   
-The following norm translates the NCO standards and the BASH guide to practical actional items.
+1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf), the [BASH shell style guide](https://google.github.io/styleguide/shellguide.html#s9-conclusion) and the [Python PEP 8 code style guide](https://peps.python.org/pep-0008/).   
+The following norm translates the above code standards to practical actionable items in rrfs-workflow.
    
-2. Think big. The workflow will include complicated DA logics, different domains/resolutions (such as CONUS vs NA, 3km vs 12km, etc), spinup and prod cycles, ensemble components, air quality components, RTMA applications, etc.
-3. The core of the workflow will only consider the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). However, the workflow will provide link scripts to use hard or soft links to convert users' specific naming conventions to match the NCO standard.
-4. Reduce the Python library dependencies as much as possible for the workflow to reduce long-time maintenance needs.
+2. Think big. The workflow will include complicated DA logics, different domains/resolutions (such as CONUS vs NA, 3km vs 12km, etc), spinup and prod cycles, ensemble components, chemistry components, RTMA applications, etc.
+3. The core of the workflow will only focus on the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). Uses may develop scripts to use hard or soft links to convert users' specific naming conventions to match the NCO standard.
+4. Reduce the Python library dependencies as much as possible for the workflow so as to reduce long-time maintenance needs.
 5. It is recommended to use only BASH or Python for scripting.  
 Every script file (bash or python) should be set as executable and can run from the command line directly as `./myscript.sh` or `./myscript.py`   
 so add the following shebang to the first line of the script files:   
@@ -17,7 +14,7 @@ or
 6. One can source other bash files inside the ex-scripts
 7. Put the following three lines in any runtime scripts at the beginning:  
 ```
-declare -rx PS4='+ $(basename ${BASH_SOURCE[0]:-${FUNCNAME[0]:-"Unknown"}})[${LINENO}]${id}: '
+declare -rx PS4='+ $(basename ${BASH_SOURCE[0]:-${FUNCNAME[0]:-"Unknown"}})[${LINENO}]: '
 set -x
 date
 ```
@@ -51,7 +48,7 @@ fi
 # Remove the Temporary working directory
 #----------------------------------------
 cd ${DATAROOT}
-[[ "${KEEPDATA}" == "NO" ]] && rm -rf ${DATA}
+[[ "${KEEPDATA^^}" == "NO" ]] && rm -rf ${DATA}
 #
 date
 echo "JOB ${jobid:-} HAS COMPLETED NORMALLY!"
@@ -61,15 +58,14 @@ exit 0
 10. It is preferred to use `[[` instead of `[`. `[[` is bash's extension to the `[` command. It has several enhancements that make it a better choice if you write scripts that target bash.
     
 11. Use `==` instead of `=` for string comparison. Double-quote strings to be compared. For example:
-`if [[ "${begin}" == "YES" ]]; then`
+`if [[ "${begin^^}" == "YES" ]]; then`
     
-12. Enforce base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03" or "003":  
+12. Enforce base-10 arithmetic operations to avoid unexpected errors when dealing with such as numbers "03", "003", "08", etc:  
 `if (( 10#${ENS_SIZE:-0} > 0 )); then`
     
-13. use ${cpreq} to copy files/directories that are required for a job to function. In most situations, soft links work better for develop users, so the following line is added in workflow/rocoto/launch.sh to tweak the cpreq command for develop users:  
-`export cpreq="ln -snf" #use a soft link instead of copy for non-NCO experiments`
+13. use ${cpreq} to copy files/directories that are required for a job to function. 
 
-14. All files under workflow/rocoto will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for develop users.
+14. All scripts under `workflow/sideload` will NOT go into the NCO operation. It is used to do some tweaks, mimic ecflow job cards, and then provide flexibility for community users.
     
 15. The following environmental variables should always be available for any tasks per the NCO standard:  
 `HOMErrfs, EXPDIR, CDATE, PDY, cyc, COMROOT, DATAROOT, VERSION, MACHINE, NET, RUN, TAG`   
@@ -80,10 +76,10 @@ PDY=20240527
 cyc=03
 ```
     
-16. All tasks have an input and output, from/to either `com` or `umbrella` 
+16. All tasks have input and output data streams, from/to either `com` or `umbrella` 
 
-17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully. Develop users can set `KEEPDATA=YES` to keep working directories.   
-In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_da=YES`.
+17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully (it will be kept automatically if a job fails). Users can set `KEEPDATA=YES` to keep working directories for debugging purpose.    
+In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_jedivar=YES`.
 
 18. In scripts or config files, except for a few exceptions due to NCO practices (such as `cyc`), a variable whose name starts with upper cases is assumed to be exported to a subshell (such as `LBC_OFFSET_HRS`, `COMINgfs`, etc) while all lower cases mean a temporary variable that is only visible to the script defining it and will not go into sub-shells
 
@@ -105,9 +101,9 @@ To get the walltime setting for a spinup forecast job, the workflow checks the f
 `WALLTIME_FCST_SPINUP, WALLTIME_FCST, WALLTIME`   
 until a variable is defined. Check [this link](https://github.com/rrfsx/rrfs-workflow/wiki/The-cascade-config-structure) for more information.
     
-26. rrfs-workflow uses the powerful but at the same time intuitive Python language to generate the rocoto workflow (and potentially the ecflow, cylc workflow in the future) directly.
+26. rrfs-workflow uses the powerful but, at the same time, intuitive Python language to generate the rocoto workflow (and potentially the ecflow, cylc workflow in the future) directly. This enables us be able to handle complicated DA/workflow logics and still keep things simple and manageable. 
 
-27. Use 2 spaces for indentation in Python and BASH scripts. Avoid using a TAB or 4 spaces.
+27. Use 4 spaces for indentation in Python and 2 spaces in BASH scripts. Avoid using TABs.
     
 28. In bash, double quotes and single quotes function differently while in Python there are no differences. 
 
@@ -145,5 +141,9 @@ if (( ${num1} >= ${num2} )); then
 
 36. Any file/directory preprocessing work or postprocessing work should be done in an ex-script or ush-script, not in a Python script. Python scripts should NOT be used to replace anything that can be easily done in BASH, such as linking files, copying files, creating directories, etc. Python scripts are only used to fulfill a function which is almost impossible in BASH. Python scripts accept an input (a variable or an input namelist) from BASH scripts and generate outputs (return texts or an output file) for BASH scripts to continue.
 
-
-
+37. `TRUE/FALSE`, `true/false`, `True/False` and `YES/NO`
+(1). Use `true/false` in the exp setup file and all config files, following the BASH rule
+(2). Use `True/False` for Python logical variables, following the Python rule.
+(3). Use `TRUE/FALSE` when passing environmental variables from job cards (or rrfs.xml) to runtime scripts.
+(4). `YES/NO` only applies to the `KEEPDATA` variable, which is an NCO rule
+(5). In the bash scripts, use `${var^^}` to convert inputs to the upper cases and then compare against `TRUE/FALSE` or `YES/NO`.

@@ -45,13 +45,13 @@ export DO_IODA=true
 export DO_JEDI=true
 ```
 
-#### 2.2 In the Python codes, we follow the Python rule to assign `True/False` to variables
+#### 2.2 In the Python codes, we follow the Python rule to assign `True/False` to logic variables
 eg:
 ```
  metatask = True
 ```
 
-#### 2.3 In the job cards (or rrfs.xml), we recommend using `TRUE/FALSE`
+#### 2.3 Use `TRUE/FALSE` when passing environmental variables from job cards (or rrfs.xml) to runtime scripts.
 eg:
 ```
 if os.getenv('DO_CHEMISTRY', 'FALSE').upper() == "TRUE":

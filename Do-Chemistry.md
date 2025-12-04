@@ -17,18 +17,20 @@ Example:
 cd workflow
 cp exp/exp.conus12km exp.conus12km
 vi exp.conus12km # set DO_CHEMISTRY=true; modify EXP_NAME, OPSROOT, RETRO_PERIOD and others as needed.
-vi config_resources/config.chemistry # double check chemistry related variables are set correctly
-     # for realtime dev2 experiments, one only need to use the `exp.rt_jet_dv2` file and `config.chemistry` is not needed.
+cp config_resources/config.chemistry .
+vi config.chemistry # double check chemistry related variables are set correctly
+     # for realtime dev2 experiments, one only need to use the `exp.rt_jet_dv2` file and `config.chemistry` is NOT needed.
 ./setup_rocoto.py exp.conus12km
 ``` 
 **NOTE**:  
 1. Lots of variables should be modified in `config_resources/config.chemistry`, such as `CYC_INTERVAL, CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH, etc` and **`ACCOUNT`**. The settings in config.chemistry will override the corresponding settings in the exp file.    
-We adopt this strategy so that one can run the chemistry workflow out-of-the-box with minimum changes for retros.  
+We adopt this strategy so that one can run the chemistry workflow out-of-the-box with minimum changes for retros.
 
-For realtime dev2 experiments, no need to modify config.chemistry as all settings should be configured in `exp.rt_jet_dv2` and the `SOURCE_CONIFG_CHEMISTRY=false` setting in this file will tell `setup_rocoto.py` to skip `config.chemistry`. In most situations, `exp.rt_jet_dv2` can be used out-of-the-box.
-
-2. The default setting does NOT do data assimilation.    
-Although `DO_IODA`,`DO_JEDI`,`DO_CYC` are set to `true` by default in exp files, they are overrode to `false` in `config_resources/config.chemistry`. So if one wants to chemistry DA, one needs to change them back to `true` in config.chemistry.   
+Be aware that `config.chemistry` is NOT a must and one can always configure all chemistry-related settings in the exp file.    
+   
+2. The default setting in `config.chemistry` does NOT do data assimilation.    
+Although `DO_IODA`,`DO_JEDI`,`DO_CYC` are set to `true` by default in exp files, they are overrode to `false` in `config.chemistry` if available.    
+So if one wants to chemistry DA, one needs to change them back to `true` in config.chemistry or don't use config.chemistry.   
 
 3. In the testing/debugging stage, one can add `export RETRO_CYCLETHROTTLE=1`, `export KEEPDATA=YES` in the exp file to help with the process.
 
@@ -36,13 +38,9 @@ The other procedures/steps are the same as running regular RRFS experiments in t
 
 # 3. Under the hood
 ### 3.1 The RAVE_dummy file
-When RAVE emission file is not available, rrfs-workflow will try to find a RAVE_dummy file from `${COMINrrfs}/RAVE_dummy.nc`; if the dummy file is not available, the workflow will stop with an error.
+One can create a new dummy file from an RAVE emission file under the `prep_chem` run directory using the utility `workflow/tools/chem_create_rave_dummy.sh`.    
     
-`setup_rocoto.py` will try to find a RAVE_dummy file from `${CHEM_INPUT}` and link it to `${COMINrrfs}/RAVE_dummy.nc`. One can create/replace this link with an appropriate RAVE_dummy file after the exp setup.
-
-One can create a new dummy file from an RAVE emission file under the `prep_chem` run directory using the utility `workflow/ush/chem_create_rave_dummy.sh`.    
-    
-Usually, one mesh only needs one corresponding RAVE_dummy file and most times it may be found at `${CHME_INPUT}/emissions/RAVE/processed/RAVE.dummy.${MESH_NAME}.nc`.    
+Usually, one mesh only needs one corresponding RAVE_dummy file. Once created, users need to copy it to under `fix/chemistry/RAVE` for local use temporarily and then request the FIX_RRFS2 management team to stage and sync it to all supported platforms.
 
 ### 3.2 Specify chemistry emission groups
 One can set what groups to be included in the workflow by configuring the `CHME_GROUPS` variable in `config_resources/config.chemistry`:    

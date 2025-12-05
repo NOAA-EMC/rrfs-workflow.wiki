@@ -36,7 +36,8 @@ cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506
 cp static.nc $HOMErrfs/fix/meshes/ar3.5km.static.nc
 cp ugwp_oro_data.nc $HOMErrfs/fix/meshes/ar3.5km.ugwp_oro_data.nc
 ```
-Note: need to add the associated mesh name (e.g. `ar3.5km`)
+Note: (1).need to add the associated mesh name (e.g. `ar3.5km`)    
+(2) `static.sh` makes some temporary changes under parm/. Users need to revert those temporary changes in order to run regular rrfs-workflow correctly.
 
 # 4. Generate `invariant.nc`
 #### 4.1. Prepare for the `ic` task
@@ -57,7 +58,8 @@ Eg:
 cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
 cp invariant.nc $HOMErrfs/fix/meshes/ar3.5km.invariant.nc_L60_GFS
 ```
-NOTE: need to add the associated mesh name, vertical level (eg. `L60`) and external model (eg, `GFS`, `GEFS`, etc).
+NOTE: (1). need to add the associated mesh name, vertical level (eg. `L60`) and external model (eg, `GFS`, `GEFS`, etc).    
+(2). `invariant.sh` makes some temporary changes under parm/. Users need to revert those temporary changes in order to run regular rrfs-workflow correctly.
 
 # 5. Generate new bumploc NICAS files
 ### 5.1. Restore `parm/` changes made in previous steps
@@ -85,3 +87,5 @@ mkdir ar3.5km_L60_800_401km11levels
 mv bumploc*.nc ar3.5km_L60_800_401km11levels/
 mv ar3.5km_L60_800_401km11levels $HOMErrfs/fix/fix/bumploc
 ```
+
+Note: `bumploc.sh` makes temporary changes to `exrrfs_jedivar.sh` and one needs to revert those temporary changes in order to run regular rrfs-workflow correctly. 

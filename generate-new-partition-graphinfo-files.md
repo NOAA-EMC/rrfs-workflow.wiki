@@ -1,8 +1,12 @@
+Example:
+
 ```
-source rrfs-workflow/workflow/ush/load_rrfs.sh
+source rrfs-workflow/workflow/tools/load_rrfs.sh
 module load metis
-gpmetis -minconn -contig -niter=200 ea5km.graph.info 80
-gpmetis -minconn -contig -niter=200 ea5km.graph.info 40
+gpmetis -minconn -contig -niter=200 conus3km.graph.info 80
+gpmetis -minconn -contig -niter=200 conus3km.graph.info 40
 ...
 ```
-where 80, 40 are the target numbers of PEs
+Note:
+1. 80, 40 are the target numbers of PEs, replace with your own target number.
+2. replace `conus3km.graph.info` with your "graph.info" file.

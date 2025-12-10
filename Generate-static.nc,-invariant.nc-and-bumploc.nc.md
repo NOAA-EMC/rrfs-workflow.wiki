@@ -7,7 +7,7 @@ This page assumes they are already available, for example `ar3.5km.grid.nc` and 
 <br>
 Copy the files to `rrfs-workflow/fix` as follows:
 ```
-cp ar3.5km.grid.nc to fix/mesh
+cp ar3.5km.grid.nc to fix/meshes
 cp ar3.5km.graph.info to fix/graphinfo
 ```
 Follow [this wiki page](https://github.com/NOAA-EMC/rrfs-workflow/wiki/generate-new-partition-graphinfo-files) to generate needed graphinfo partition files to be used in the subsequent steps.

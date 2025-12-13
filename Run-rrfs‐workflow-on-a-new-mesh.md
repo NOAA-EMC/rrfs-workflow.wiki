@@ -30,4 +30,15 @@ Need to add one section into `config_resources/config.meshdep`:
   export MPASSIT_DX=3500.0
   export MPASSIT_REF_LAT=40.0
   export MPASSIT_REF_LON=-135.
+
+  # If using GSIBEC, need the following parameters
+  export GSIBEC_NLAT=694
+  export GSIBEC_NLON=885
+  export GSIBEC_NORTH_POLE_LAT=49.987873
+  export GSIBEC_NORTH_POLE_LON=44.500000
+  export GSIBEC_LON_START=-27.757600
+  export GSIBEC_LON_END=27.757600
+  export GSIBEC_LAT_START=-21.760200
+  export GSIBEC_LAT_END=21.760200
 ```
+Note: Reference [this page](https://pydamonitor.github.io/docs/notebooks/mpas_rotated_lonlat.html) on how to obtain the GSIBEC related paramters.

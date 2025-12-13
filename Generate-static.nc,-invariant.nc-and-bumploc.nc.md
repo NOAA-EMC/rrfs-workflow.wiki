@@ -59,7 +59,8 @@ cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506
 cp invariant.nc $HOMErrfs/fix/meshes/ar3.5km.invariant.nc_L60_GFS
 ```
 NOTE: (1). need to add the associated mesh name, vertical level (eg. `L60`) and external model (eg, `GFS`, `GEFS`, etc).    
-(2). `invariant.sh` makes some temporary changes under parm/. Users need to revert those temporary changes in order to run regular rrfs-workflow correctly.
+(2). To generate GEFS-based invariant.nc files, one can set `IC_EXTRN_MDL_NAME="GEFS"`, change `gep#gmem#` to `gep01` and then run the deterministic `ungrib_ic` and `ic` tasks.
+(3). `invariant.sh` makes some temporary changes under parm/. Users need to revert those temporary changes in order to run regular rrfs-workflow correctly.
 
 # 5. Generate new bumploc NICAS files
 ### 5.1. Restore `parm/` changes made in previous steps

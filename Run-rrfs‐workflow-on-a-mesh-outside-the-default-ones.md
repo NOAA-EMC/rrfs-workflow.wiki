@@ -45,7 +45,7 @@ elif [[ ${MESH_NAME} == "ar3.5km" ]]; then
   export MPASSIT_NY=4800
   export MPASSIT_DX=3500.0
   export MPASSIT_REF_LAT=40.0
-  export MPASSIT_REF_LON=-135.
+  export MPASSIT_REF_LON=-135.5
 
   # If using GSIBEC, need the following parameters
   export GSIBEC_NLAT=694
@@ -84,10 +84,12 @@ ar3.5km/
 │       ├── bumploc_nicas_local_000800-000001.nc
 ......
 │       └── bumploc_nicas_local_000800-000800.nc
-└── graphinfo
-    ├── ar3.5km.graph.info
-    ├── ar3.5km.graph.info.part.1000
-    ├── ar3.5km.graph.info.part.1200
-    ├── ar3.5km.graph.info.part.1600
-    └── ar3.5km.graph.info.part.800
+├── graphinfo
+│   ├── ar3.5km.graph.info
+│   ├── ar3.5km.graph.info.part.1000
+│   ├── ar3.5km.graph.info.part.1200
+│   ├── ar3.5km.graph.info.part.1600
+│   └── ar3.5km.graph.info.part.800
+└── misc
+    └── namelist.projections.ar3.5km
 ```

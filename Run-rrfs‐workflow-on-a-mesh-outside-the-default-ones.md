@@ -57,3 +57,36 @@ elif [[ ${MESH_NAME} == "ar3.5km" ]]; then
   export GSIBEC_LAT_END=21.760200
 ```
 Note: Reference [this page](https://pydamonitor.github.io/docs/notebooks/mpas_rotated_lonlat.html) on how to generate the GSIBEC related parameters.
+
+Here is an example of `ar3.5km`:
+```
+ar3.5km/
+├── ar3.5km.grid.nc
+├── ar3.5km.invariant.nc_L65_GEFS
+├── ar3.5km.invariant.nc_L65_GFS
+├── ar3.5km.static.nc
+├── ar3.5km.ugwp_oro_data.nc
+├── bumploc
+│   ├── ar3.5km_L65_1000_401km11levels
+│   │   ├── bumploc_nicas_local_001000-000001.nc
+......
+│   │   └── bumploc_nicas_local_001000-001000.nc
+│   ├── ar3.5km_L65_1200_401km11levels
+│   │   ├── bumploc_nicas_local_001200-000001.nc
+......
+│   │   └── bumploc_nicas_local_001200-001200.nc
+│   ├── ar3.5km_L65_1600_401km11levels
+│   │   ├── bumploc_nicas_local_001600-000001.nc
+......
+│   │   └── bumploc_nicas_local_001600-001600.nc
+│   └── ar3.5km_L65_800_401km11levels
+│       ├── bumploc_nicas_local_000800-000001.nc
+......
+│       └── bumploc_nicas_local_000800-000800.nc
+└── graphinfo
+    ├── ar3.5km.graph.info
+    ├── ar3.5km.graph.info.part.1000
+    ├── ar3.5km.graph.info.part.1200
+    ├── ar3.5km.graph.info.part.1600
+    └── ar3.5km.graph.info.part.800
+```

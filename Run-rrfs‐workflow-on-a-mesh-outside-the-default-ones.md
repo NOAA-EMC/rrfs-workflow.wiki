@@ -31,6 +31,7 @@ static_bec/
 ```
 NOTE: replace `${MESH_NAME}` with the actual value, `${ranks}` with the number of MPI ranks, `L65` with the actual vertical levels.
 
+One can also add an optional `misc` to hold information relevant to this mesh, such as how this mesh is generated, etc.
 
 In rrfs-workflow, need to add one section into `config_resources/config.meshdep`. Here is an example:
 ```

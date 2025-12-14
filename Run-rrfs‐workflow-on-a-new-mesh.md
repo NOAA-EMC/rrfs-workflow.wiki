@@ -3,7 +3,7 @@ By default, it provides `conus3km`, `conus12km` and `na12km` meshes on all suppo
 
 Besides the above default meshes, so far, it is known that users have been running the following domains, `south3.5km`, `ea5km`, `ar3.5km`, `global-15-3km`, `eu12km`, `sf1km`, etc.
 
-To run a new domain in rrfs-workflow, one will need to prepare the following files under a directory named as `${MESH_NAME}`:
+To add a new domain in rrfs-workflow, one will need to prepare the following files under a directory named as `${MESH_NAME}` and then link this directory to under `FIXrrfs/`:
 ```
 ${MESH_NAME}.grid.nc
 ${MESH_NAME}.static.nc
@@ -12,13 +12,26 @@ ${MESH_NAME}.invariant.nc_L65_GEFS
 ${MESH_NAME}.ugwp_oro_data.nc
 graphinfo/
     ${MESH_NAME}.graph.info
-    ${MESH_NAME}.graph.info.xxx
+    ${MESH_NAME}.graph.info.${ranks}
     ......
-bumploc/   # if doing 3DEnVAR using bump localizaiton
-    
 ```
 
-Need to add one section into `config_resources/config.meshdep`:
+If doing the ensemble bump localization in the 3DEnVAR part, add the following files:
+```
+bumploc/
+    ${MESH_NAME}_L65_${ranks}_401km11levels/
+    ${MESH_NAME}_L65_${ranks2}_401km11levels/
+    ......
+```
+If doing 3DVAR using BUMPBEC, add the following files:
+```
+static_bec/  # if using BUMPBEC in the 3DVAR part
+    ${MESH_NAME}_L65/
+```
+NOTE: replace `${MESH_NAME}` with the actual value, `${ranks}` with the number of MPI ranks, `L65` with the actual vertical levels.
+
+
+In rrfs-workflow, need to add one section into `config_resources/config.meshdep`:
 ```
   export FCST_DT=25
   export FCST_SUBSTEPS=4

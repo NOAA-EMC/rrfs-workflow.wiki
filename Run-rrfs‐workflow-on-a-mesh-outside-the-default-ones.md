@@ -15,6 +15,7 @@ graphinfo/
     ${MESH_NAME}.graph.info.${ranks}
     ......
 ```
+NOTE: follow [this wiki](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Generate-static.nc,-invariant.nc-and-bumploc.nc) to generate `static.nc`, `invariant.nc` and bumploc files when needed.
 
 If doing the ensemble bump localization in the 3DEnVAR part, add the following files:
 ```
@@ -25,14 +26,15 @@ bumploc/
 ```
 If doing 3DVAR using BUMPBEC, add the following files:
 ```
-static_bec/  # if using BUMPBEC in the 3DVAR part
+static_bec/
     ${MESH_NAME}_L65/
 ```
 NOTE: replace `${MESH_NAME}` with the actual value, `${ranks}` with the number of MPI ranks, `L65` with the actual vertical levels.
 
 
-In rrfs-workflow, need to add one section into `config_resources/config.meshdep`:
+In rrfs-workflow, need to add one section into `config_resources/config.meshdep`. Here is an example:
 ```
+elif [[ ${MESH_NAME} == "ar3.5km" ]]; then
   export FCST_DT=25
   export FCST_SUBSTEPS=4
   export FCST_RADT=15
@@ -54,4 +56,4 @@ In rrfs-workflow, need to add one section into `config_resources/config.meshdep`
   export GSIBEC_LAT_START=-21.760200
   export GSIBEC_LAT_END=21.760200
 ```
-Note: Reference [this page](https://pydamonitor.github.io/docs/notebooks/mpas_rotated_lonlat.html) on how to obtain the GSIBEC related paramters.
+Note: Reference [this page](https://pydamonitor.github.io/docs/notebooks/mpas_rotated_lonlat.html) on how to generate the GSIBEC related parameters.

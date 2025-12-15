@@ -22,7 +22,7 @@ Run the following commands to update `namelist.init_atmosphere`, `streams.init_a
 cd workflow/tools/prep_for_mesh_fixes
 static.sh
 ```
-Note: if doing global, need to further set `config_blend_bdy_terrain = fase` in `namelist.init_atmosphere`
+Note: if doing global, need to further set `config_blend_bdy_terrain = fase` in `namelist.init_atmosphere` and copy it to `mpas_global/`.
 
 ### 3.3. go to expdir and run the first cycle up to completion of the `ic` task
 One may change `cyclethrottle="1"` in rrfs.xml but this is not a must.
@@ -46,7 +46,7 @@ Note: (1).need to add the associated mesh name (e.g. `ar3.5km`)
 cd workflow/tools/prep_for_mesh_fixes
 invariant.sh
 ```
-Note: if doing global, need to further set `config_blend_bdy_terrain = fase` in `namelist.init_atmosphere`
+Note: if doing global, need to further set `config_blend_bdy_terrain = fase` in `namelist.init_atmosphere` and copy it to `mpas_global/`.
 
 ### 4.2. go to expdir and rewind/reboot the `ic` task
 ```

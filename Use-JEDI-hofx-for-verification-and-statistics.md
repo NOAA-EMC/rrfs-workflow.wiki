@@ -22,4 +22,4 @@ yes | rboot 202405060000:202405140000 ioda_bufr
 ```
 
 
-**NOTE**: hofx does not support realtime runs at the moment as we cannot access future observations in realtime.
+**NOTE**: The hofx task does not support realtime runs at the moment since we cannot access future observations in realtime.

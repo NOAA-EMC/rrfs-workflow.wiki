@@ -93,3 +93,13 @@ ar3.5km/
 └── misc
     └── namelist.projections.ar3.5km
 ```
+
+Separately, for record, here is the pts file for conus3km and conus12km domains:
+```
+Type: custom
+Point: 38.5, -97.5
+21.03, -122.82
+47.94, -134.20
+47.94, -60.80
+21.03, -72.18
+```

@@ -1,23 +1,21 @@
-[build and run rrfs(mpas) experiments](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
+[build and run rrfs-mpas-jedi experiments](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
 
 [**rrfs‐workflow code norm**](code-norms)    
 
 [Address the Linter comments](Address-the-Linter-comments)    
 
-[Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification](Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification)
+[Transfer grib2 files under UPP to Hera/Ursa for the MATS verification](Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification)
 
 [Use JEDI hofx for verification and statistics](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Use-JEDI-hofx-for-verification-and-statistics)
 
-[Satellite-Radiance-DA-prepare-initial-satbias-files-and-others](Satellite-Radiance-DA-prepare-initial-satbias-files-and-others)
+[Satellite-Radiance-DA: prepare initial satbias files and others](Satellite-Radiance-DA-prepare-initial-satbias-files-and-others)
 
-[generate-new-partition-graphinfo-files](generate-new-partition-graphinfo-files)
+[generate new partition graphinfo files](generate-new-partition-graphinfo-files)
 
-[Generate-static.nc,-invariant.nc-and-bumploc.nc](Generate-static.nc,-invariant.nc-and-bumploc.nc)
+[Generate static.nc, invariant.nc and bumploc.nc](Generate-static.nc,-invariant.nc-and-bumploc.nc)
 
 [Run rrfs‐workflow on a mesh outside the default ones](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Run-rrfs%E2%80%90workflow-on-a-mesh-outside-the-default-ones)
     
-[deploy a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-realtime-run-in-Jet)
-
 [the cascade config structure](The-cascade-config-structure)   
 
 [Do Chemistry](Do-Chemistry)       
@@ -25,6 +23,8 @@
 [How to set KEEPDATA=YES for given tasks while other tasks still default to NO?](https://github.com/NOAA-EMC/rrfs-workflow/wiki/How-to-set-%60KEEPDATA=YES%60-for-given-tasks-(such-as-jedivar)-while-other-tasks-still-default-to-NO%3F)
 
 [run rrfs‐workflow on Derecho (PBSPro)](https://github.com/NOAA-EMC/rrfs-workflow/wiki/run-rrfs%E2%80%90workflow-on-Derecho-(PBSPro))
+
+[deploy a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-realtime-run-in-Jet)
 
 [fix file management policy](fix-file-management-policy)
 

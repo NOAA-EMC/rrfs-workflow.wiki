@@ -3,6 +3,8 @@ By default, it provides `conus3km`, `conus12km` and `na12km` meshes on all suppo
 
 Besides the above default meshes, so far, it is known that users have been running the following domains, `south3.5km`, `ea5km`, `ar3.5km`, `global-15-3km`, `eu12km`, `sf1km`, etc.
 
+## 1. add a new mesh into rrfs-workflow
+
 To add a new domain in rrfs-workflow, one will need to prepare the following files under a directory named as `${MESH_NAME}` and then link this directory to under `FIXrrfs/`:
 ```
 ${MESH_NAME}.grid.nc
@@ -94,7 +96,12 @@ ar3.5km/
     └── namelist.projections.ar3.5km
 ```
 
-Separately, for record, here is the pts file for conus3km and conus12km domains:
+## 2. create a new regional mesh
+### 2.1 Use `create_region` provided by the `MPAS-Limited-Area` utility. 
+This is to carve out a regional domain from an existing global mesh.  
+**Example:**  
+a. create a file `custom.ps`:  
+Here is the pts file used to generate the conus3km and conus12km domains:
 ```
 Type: custom
 Point: 38.5, -97.5
@@ -102,4 +109,37 @@ Point: 38.5, -97.5
 47.94, -134.20
 47.94, -60.80
 21.03, -72.18
+```
+b. `create_region custom.pts x1.4096002.grid.nc`
+### 2.2 Use [`hex_projection`](https://github.com/MPAS-Dev/MPAS-Tools/tree/master/mesh_tools/hex_projection)
+#### 2.2.1 Build the tool
+```
+git clone git@github.com:MPAS-Dev/MPAS-Tools.git
+cd MPAS-Tools/mesh_tools/hex_projection/
+make          # if missing nf-config, which means the loaded netcdf is not correct
+cd ../../../mesh_generation
+ln -snf ../MPAS-Tools/mesh_tools/hex_projection/project_hexes .
+```
+#### 2.2.2 Configure `namelist.projections`
+```
+&mesh
+  cell_spacing_km  = 3.5
+  mesh_length_x_km = 6600,
+  mesh_length_y_km = 5000,
+  earth_radius_km  = 6370,
+/
+&projection
+  projection_type = "lambert_conformal",
+/
+&lambert_conformal
+  reference_longitude_degrees = -135.0
+  standard_longitude_degrees = -135.0
+  reference_latitude_degrees  = 40.0,
+  standard_parallel_1_degrees = 50.0,
+  standard_parallel_2_degrees = 30.0,
+/
+```
+#### 2.2.3 Run the executable
+```
+./project_hexes
 ```

@@ -24,6 +24,8 @@
 
 [How to set KEEPDATA=YES for given tasks while other tasks still default to NO?](https://github.com/NOAA-EMC/rrfs-workflow/wiki/How-to-set-%60KEEPDATA=YES%60-for-given-tasks-(such-as-jedivar)-while-other-tasks-still-default-to-NO%3F)
 
+[run rrfs‐workflow on Derecho (PBSPro)](https://github.com/NOAA-EMC/rrfs-workflow/wiki/run-rrfs%E2%80%90workflow-on-Derecho-(PBSPro))
+
 [fix file management policy](fix-file-management-policy)
 
 [run-experiments-using-restart-files](run-experiments-using-restart-files)

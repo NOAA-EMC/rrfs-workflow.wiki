@@ -3,7 +3,7 @@ https://github.com/NOAA-EMC/NCEPLIBS-prod_util/pull/73
 Adopting spack-stack.v2.0 will resolve this workaround.
 
 ## 2. `MPAS-Model`
-Needed extra capabilities: (1). CMake build hotfix;  (2).output at flexible time levels; (3) the top of the gsl/develop branch is NOT preferred (need further physics changes and tests)
+This is a separate branch which contains the following extra capabilities: (1). CMake build hotfix;  (2).output at flexible time levels;
 
 ## 3. `configure.wps_wcoss2`
 WPS build hack for wcoss2

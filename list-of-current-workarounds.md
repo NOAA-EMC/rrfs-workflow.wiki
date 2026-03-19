@@ -8,15 +8,15 @@ This is a separate branch which contains the following extra capabilities: (1). 
 ## 3. `configure.wps_wcoss2`
 WPS build hack for wcoss2
 
-## 4. RDASApp GSIBEC
+## 4. JEDI GSIBEC
 No PRs attached    
 mpas-jedi and fv3-jedi use different workarounds (3 files are different)
 
-## 5. RDASAPP surface DA
+## 5. JEDI surface DA
 https://github.com/JCSDA-internal/ufo/pull/3622    
 Adding T2m into Vadar will resolve this issue.
 
-## 6. RDASApp direct refl DA
+## 6. JEDI direct refl DA
 PR merged, Hongli is doing tests to confirm this can be removed.
 
 # local changes

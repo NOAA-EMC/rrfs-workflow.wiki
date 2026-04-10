@@ -14,7 +14,7 @@
 
 [Generate static.nc, invariant.nc and bumploc.nc](Generate-static.nc,-invariant.nc-and-bumploc.nc)
 
-[Run rrfs‐workflow on a mesh outside the default ones](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Run-rrfs%E2%80%90workflow-on-a-mesh-outside-the-default-ones)
+[Create a new mesh and include it in rrfs‐workflow](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Create-a-new-mesh-and-include-it-in-rrfs%E2%80%90workflow)
     
 [the cascade config structure](The-cascade-config-structure)   
 

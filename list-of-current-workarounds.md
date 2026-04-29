@@ -3,21 +3,13 @@ https://github.com/NOAA-EMC/NCEPLIBS-prod_util/pull/73
 Adopting spack-stack.v2.0 will resolve this workaround.
 
 ## 2. `MPAS-Model`
-This is a separate branch which contains the following extra capabilities: (1). CMake build hotfix;  (2).output at flexible time levels;
+This is a separate branch which contains the following extra capabilities: (1).output at flexible time levels; (2). output done marker files
 
-## 3. `configure.wps_wcoss2`
-WPS build hack for wcoss2
+## 3. JEDI GSIBEC
+PRs in SABER, OOPS, MPAS-JEDI to deal with missing values.
 
-## 4. JEDI GSIBEC
-No PRs attached    
-mpas-jedi and fv3-jedi use different workarounds (3 files are different)
-
-## 5. JEDI surface DA
-https://github.com/JCSDA-internal/ufo/pull/3622    
-Adding T2m into Vadar will resolve this issue.
-
-## 6. JEDI direct refl DA
-PR merged, Hongli is doing tests to confirm this can be removed.
+## 4. JEDI surface DA
+PR created, but the final solution pending
 
 # local changes
 ## `stream_list.atmosphere.da_state`

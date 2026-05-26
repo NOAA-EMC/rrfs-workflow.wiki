@@ -18,7 +18,9 @@
     
 [the cascade config structure](The-cascade-config-structure)   
 
-[Do Chemistry](Do-Chemistry)       
+[Do Chemistry](Do-Chemistry)
+
+[Do Archive](Do-Archive)       
 
 [How to set KEEPDATA=YES for given tasks while other tasks still default to NO?](https://github.com/NOAA-EMC/rrfs-workflow/wiki/How-to-set-%60KEEPDATA=YES%60-for-given-tasks-(such-as-jedivar)-while-other-tasks-still-default-to-NO%3F)
 

@@ -22,7 +22,7 @@
 
 [Do Archive](Do-Archive)       
 
-[A beginner's guide to rrfs-workflow](https://github.com/wx-workflow/wx-workflow/wiki/Beginner's-guide-to-the-wx%E2%80%90workflow)
+[A beginner's guide to rrfs-workflow](https://github.com/wx-workflow/wx-workflow/wiki/A-beginner's-guide-to-wx%E2%80%90workflow)
 
 [How to set KEEPDATA=YES for given tasks while other tasks still default to NO?](https://github.com/NOAA-EMC/rrfs-workflow/wiki/How-to-set-%60KEEPDATA=YES%60-for-given-tasks-(such-as-jedivar)-while-other-tasks-still-default-to-NO%3F)
 

@@ -1,3 +1,5 @@
+_The official MATS documentation is hosted on a [NOAA-GSL repository website](https://effective-chainsaw-mwovpgw.pages.github.io/), which is accessible to `github.com/NOAA-GSL` members. Efforts are underway to make the documentation publicly available in the near future._
+
 #### NOTE: MATS retro name cannot exceed 46 characters otherwise at least surface verification will fail
 
 ### 1. Tar all UPP directories, preserving the links

@@ -1,6 +1,6 @@
 # Level-1 Management:
 <img src="https://gtmos.github.io/links/agent.png" width="500">
-.agent --> a link to FIX_RRFS
+.agent --> a link to FIX_RRFS2
 
 Any text fix files (less than 1.0 MB) will be tracked by git, just like script/config/etc files in the rrfs_workflow repo.
 
@@ -9,11 +9,9 @@ Binary/large files themselves are stored at a fixed location (**FIX_RRFS2**/) an
 Synchronization between RDHPCS will be done manually by the fix-file managers.
 
 FIX_RRFS Locations at different HPCs:   
-* **Jet**: /lfs5/BMC/nrtrr/FIX_RRFS2  
-* **Hera**: /scratch2/BMC/rtrr/FIX_RRFS2  
-* **Ursa**: /scratch4/BMC/rtrr/FIX_RRFS2  
-* **Orion**: /work/noaa/rtrr/FIX_RRFS2  
-* **Gaea**: /gpfs/f6/bil-fire10-oar/world-shared/role.rrfsfix/FIX_RRFS2  
+* **Ursa and Hera**: /scratch4/BMC/rtrr/FIX_RRFS2  
+* **Orion and Hercules**: /work/noaa/rtrr/FIX_RRFS2  
+* **GaeaC6**: /gpfs/f6/bil-fire10-oar/world-shared/role.rrfsfix/FIX_RRFS2  
 
 The "init.sh" script under rrfs-workflow/workflow/ush will create correct links based on the current HPC platform.      
    * The build step will run "init.sh" automatically.
@@ -30,7 +28,8 @@ git push
 ```
 
 ## How to commit binary/large fix files?
-Follow the following examples:   
+**Currently, only the fix file management team (Guoqing, Junjun, Sam Degelia, Eric James) can do this**    
+The following just shows examples how this is done:   
 
 1. Add a timestamp to the binary/large files (or the parent directories) and copy to FIX_RRFS2/:  
 `FIX_RRFS2/static_bec/conus12km_L60.20250606/`   

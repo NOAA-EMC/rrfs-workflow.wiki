@@ -88,8 +88,7 @@ ln -snf ${retroDIR} ${expName}
 /home/role.amb-verif/visibility/get_vis_obs_retro.pl ${start_epoch} ${end_epoch}
 cd /home/role.amb-verif/visibility/retro_data
 ln -snf ${retroDIR} ${expName}
-cd ..
-./retro_driver.tcsh ${expName} ${start_epoch} ${end_epoch} 1
+/home/role.amb-verif/visibility/retro_driver.tcsh ${expName} ${start_epoch} ${end_epoch} 1
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website

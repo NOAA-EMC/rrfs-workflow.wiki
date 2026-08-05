@@ -71,17 +71,17 @@ set max_forecast_hours=12
 cd ~role.amb-verif/surfrad3/retro
 ln -snf ${retroDIR} ${expName}
 cd ..
-./gen_surfrad.sh ${start_epoch} ${end_epoch} 1 ${max_forecast_hours} ${expName}
+./gen_surfrad.tcsh ${start_epoch} ${end_epoch} 1 ${max_forecast_hours} ${expName}
 
 
 # Ceiling
 /home/role.amb-verif/ceiling/get_ceil_obs_retro.pl ${start_epoch} ${end_epoch}
 cd /home/role.amb-verif/ceiling/retro_data
 ln -snf ${retroDIR} ${expName}
-cd ..
-./ceil_driver_retro.pl ${expName} ${start_epoch} ${end_epoch} 1
-#./ceil_driver_retro_exp_diag.pl ${expName} ${start_epoch} ${end_epoch} 1  #experimental ceiling diagnostic #1
-#./ceil_driver_retro_exp_diag2.pl ${expName} ${start_epoch} ${end_epoch} 1 #experimental ceiling diagnostic #2
+
+/home/role.amb-verif/ceiling/ceil_driver_retro.pl ${expName} ${start_epoch} ${end_epoch} 1
+#/home/role.amb-verif/ceiling/ceil_driver_retro_exp_diag.pl ${expName} ${start_epoch} ${end_epoch} 1  #experimental ceiling diagnostic #1
+#/home/role.amb-verif/ceiling/ceil_driver_retro_exp_diag2.pl ${expName} ${start_epoch} ${end_epoch} 1 #experimental ceiling diagnostic #2
 
 
 # Visibility

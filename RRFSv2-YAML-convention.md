@@ -2,7 +2,7 @@
 
 1. For all filters that "reduce obs space", we need to use "Remove" instead of "Reject" in the comment and the associated "identifier.name".
 
-2. Each filter needs to have an "identifier" section:
+2. Each filter needs to have an "identifier" section. It allows each filter has a unique "filter ID" so that we can reference, add/modify/remove them more easily and straightforward.
 ```
 identifier:
   name: TimeWindowCheck

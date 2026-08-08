@@ -10,7 +10,7 @@ identifier:
   logging: false
   diagnostic flag new: false
 ```
-The `identifier.name` follows the CamelCase naming convention, similar to the JEDI obs function naming used in many filters.    
+The `identifier.name` follows the **CamelCase** naming convention, similar to the JEDI obs function naming used in many filters.    
 If a filter will "reduce obs space", the last word should be `Reduce`, such as `TimeWindowReduce`
 
 The "logging" and "diagnostic flag new" will default to "false" and we will gradually turn on some of them based on the realtime needs.    

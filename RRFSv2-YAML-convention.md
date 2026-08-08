@@ -3,13 +3,16 @@
 
 2. For all filters that "reduce obs space", we need to use "**Remove**" instead of "Reject" in the comment and the associated "identifier.name".
 
-3. Each filter needs to have an "**identifier**" section. It allows each filter has a unique "filter ID" so that we can reference, add/modify/remove them more easily and straightforward.
+3. Each filter needs to have an "**identifier**" section. It allows each filter has a unique "filter ID" so that we can reference, add/modify/remove them more easily and straightforward. 
 ```
 identifier:
-  name: TimeWindowCheck
+  name: TimeWindowReduce
   logging: false
   diagnostic flag new: false
 ```
+The `identifier.name` follows the CamelCase naming convention, similar to the JEDI obs function naming used in many filters.    
+If a filter will "reduce obs space", the last word should be `Reduce`, such as `TimeWindowReduce`
+
 The "logging" and "diagnostic flag new" will default to "false" and we will gradually turn on some of them based on the realtime needs.    
 For those filters which absolutely don't have the logging or diagnostic flag needs, we may remove the corresponding two lines.
 

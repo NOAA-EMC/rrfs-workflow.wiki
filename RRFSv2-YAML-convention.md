@@ -1,41 +1,93 @@
-1. YAML configuration should use 2 spaces for indentation consistently. Extra or few indentations should NOT be allowed.    
-   This is not enforced currently due to historic reasons, but we will turn on strict YAML lint on this in the future.
+# RRFSv2 YAML Convention
 
-2. For all filters that "reduce obs space", we need to use "**Remove**" instead of "Reject" in the comment and the associated "identifier.name".
+## 1. Indentation
 
-3. Each filter needs to have an "**identifier**" section. It allows each filter has a unique "filter ID" so that we can reference, add/modify/remove them more easily and straightforward. 
-```
+Use **2 spaces** for indentation consistently. Extra or fewer spaces are not allowed.
+
+> **Note:** This is not strictly enforced currently due to historic reasons, but strict YAML lint will be enabled in the future.
+
+## 2. Obs Space Naming
+
+All obs space names follow the convention **`platform_X###`**:
+
+| Component | Description | Example |
+|-----------|-------------|---------|
+| `platform` | Observation platform (usually the BUFR message type) | `aircar`, `adpsfc`, `adpupa` |
+| `X` | Observation variable | `t`, `q`, `uv`, `ps` |
+| `###` | Observation BUFR type (if available) | `133`, `187`, `120`|
+
+**Notes:**
+- For conventional observations, refer to [convinfo](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/fix/jedi/convinfo.rrfs): `platform` = "msgtype" column, `X` = "otype" column, `###` = "type" column.
+- Some observations (e.g., `refl10cm`, `gnss_ztd`) do not have BUFR types.
+- Radiance observations follow the "sensor/instr/sat" (SIS) column of [satinfo](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/fix/jedi/satinfo.rrfs).
+- For satellite winds, extra suffix "satelliteID" is added, for example, `satwnd_uv245_270`
+
+## 3. File References
+
+All file references in YAML should use **relative paths** to the current JEDI run directory. Do not use absolute paths or Jinja2 templates. Required files are linked to the run directory by the workflow at runtime.
+
+This improves readability and maintainability.
+
+## 4. Filter Identifier
+
+Every filter must have an **`identifier`** section with a unique name, enabling easy reference, modification, and removal:
+
+```yaml
 identifier:
   name: TimeWindowReduce
   logging: false
   diagnostic flag new: false
 ```
-The `identifier.name` follows the **CamelCase** naming convention, similar to the JEDI obs function naming used in many filters.    
-If a filter will "reduce obs space", the last word should be `Reduce`, such as `TimeWindowReduce`
 
-The "logging" and "diagnostic flag new" will default to "false" and we will gradually turn on some of them based on the realtime needs.    
-For those filters which absolutely don't have the logging or diagnostic flag needs, we may remove the corresponding two lines.
+**Naming rules:**
+- Use **CamelCase**, consistent with JEDI ObsFunction naming.
+- If a filter uses `action: reduce obs space`, the name must end with **`Reduce`** (e.g., `TimeWindowReduce`, `QcMarkerReduce`).
+- Comments and identifier names should use "**Remove**" instead of "Reject" for filters that reduce obs space.
 
-4. The first filter of each obs space should be the `AcceptList` filter for the new outer loops. It **resets** all the QCflags marked in the previous outer loop so that we can do the QC process from a fresh start for the new outer loop.
-```
+**Logging/diagnostic flags:**
+- Both default to `false`. They will be selectively enabled based on real-time diagnostic needs.
+- For filters that will never need logging or diagnostics, these lines may be omitted.
+
+## 5. Filter Ordering and `NewLoopReset`
+
+The **first filter** in each obs space must be `AcceptList` for outer-loop reset. It clears all QC flags from the previous outer loop so QC starts fresh:
+
+```yaml
 - filter: AcceptList
   apply at iterations: 1
   identifier:
     name: NewLoopReset
 ```
 
-5. All filters should have "**apply at iterations: 0, 1**" right after `- filter: xxxx`, excluding the `reduce obs space` filters.
+## 6. Reduce Obs Space Filters
 
-6. 
-3. Only use "**reduce obs space**" for the following filters and they only apply at outer loop 0.  All "reduce obs space" filters should be put at the beginning, right after the `NewLoopReset` filter.
-```
-ObsInvalidReduce
-ObsTypeReduce       # Remove other types of obs 
-TimeWindowReduce
-PolygonReduce       # Remove obs outside of the model domain through the Polygon Check
-QcMarkerReduce      # QcMarker >3  (does GSI compute OMB for QM > 3) (QcMarkerReduce)
-GaussinThinningReduce
-# Some other reduce in satellite DA by following GSI QC   
+Filters using `action: reduce obs space` permanently remove observations before analysis. They:
+- Apply **only at outer loop 0** (no `apply at iterations` needed since that is the default).
+- Must be placed **immediately after** `NewLoopReset`, before all other filters.
+
+Standard ordering:
+```yaml
+PolygonReduce             # Remove obs outside the regional domain polygon
+ObsInvalidReduce          # Remove obs with invalid ObsValue
+ObsTypeReduce             # Remove obs of other ObsTypes
+TimeWindowReduce          # Remove obs outside the time window
+QcMarkerReduce            # Remove obs with QualityMarker > 3
+GaussianThinningReduce    # Spatial/temporal thinning
+# Additional reduce filters for satellite DA (following GSI QC)
 ```
 
-Note: ObsErrorBoundsCheck and obsValueBoundCheck uses "reject" instead of "reduce obs space" as we may still want to check their OMBs.
+> **Note:** `ObsErrorBoundsCheck` and `ObsValueBoundsCheck` use `action: reject` instead of `reduce obs space`, since we may still want to examine their O−B values.
+
+## 7. Iteration Control
+
+All filters (except `reduce obs space` filters) must specify **`apply at iterations: 0,1`** immediately after `- filter:`:
+
+```yaml
+- filter: Background Check
+  apply at iterations: 0,1
+  identifier:
+    name: GrossErrorCheck
+  ...
+```
+
+This ensures filters are applied in every outer loop iteration.

@@ -90,3 +90,14 @@ All filters (except `reduce obs space` filters) must specify **`apply at iterati
 ```
 
 This ensures filters are applied in every outer loop iteration.
+
+## 8. Filter Key Ordering
+
+Within each filter block, keys should appear in the following order:
+
+1. `- filter: <FilterType>` — always first
+2. `apply at iterations:` — if needed (omit for reduce obs space filters)
+3. `identifier:` — the identifier section
+4. Filter-specific keys (`filter variables`, `where`, `test variables`, `threshold`, etc.)
+5. `action:` — always last (if present)
+

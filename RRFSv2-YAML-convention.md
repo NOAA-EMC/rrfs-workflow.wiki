@@ -47,6 +47,7 @@ identifier:
 **Naming rules:**
 - Use **CamelCase**, consistent with JEDI ObsFunction naming.
 - Comments should use "**Remove**" instead of "Reject" for filters that reduce obs space.
+- An filter identifiers may be the similar as the filter type (e.g. `Polygon Check`) or the ObsFunction applied. That's expected. As long as the identifiers are unique in each obs space, we are fine.
 
 **Logging/diagnostic flags:**
 - Both default to `false`. They will be selectively enabled based on real-time diagnostic needs.
@@ -55,6 +56,9 @@ identifier:
 **List of current filter identifiers**
 ```
 NewLoopReset
+PolygonCheck
+ObsInvalidCheck
+ObsTypeCheck
 QcMarkerCheck
 TimeWindowCheck
 RegionalDomainCheck

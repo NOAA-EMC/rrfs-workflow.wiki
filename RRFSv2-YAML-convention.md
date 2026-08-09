@@ -52,6 +52,27 @@ identifier:
 - Both default to `false`. They will be selectively enabled based on real-time diagnostic needs.
 - For filters that will never need logging or diagnostics, these lines may be omitted.
 
+**List of current filter identifiers**
+```
+NewLoopReset
+QcMarkerCheck
+TimeWindowCheck
+RegionalDomainCheck
+ObsErrorInit
+ObsErrorFactorPressureCheck
+ObsErrorFactorConventional
+ObsErrorFactorQm3_
+ObsErrorFactorHighAltitude
+ObsErrorBoundsCheck
+ObsValueBoundsCheck
+TempObsErrorData
+ObsErrorMinForGEC
+ObsErrorMaxForGEC
+GrossErrorCheck
+GrossErrorCheckQm3_  # if the name ends with a number, add a trailing _
+ObsErrorCopyBack
+```
+
 ## 6. Filter Ordering and `NewLoopReset`
 
 The **first filter** in each obs space must be `AcceptList` for outer-loop reset. It clears all QC flags from the previous outer loop so QC starts fresh:

@@ -34,15 +34,14 @@ Every filter must have an **`identifier`** section with a unique name, enabling 
 
 ```yaml
 identifier:
-  name: TimeWindowReduce
+  name: TimeWindowCheck
   logging: false
   diagnostic flag new: false
 ```
 
 **Naming rules:**
 - Use **CamelCase**, consistent with JEDI ObsFunction naming.
-- If a filter uses `action: reduce obs space`, the name must end with **`Reduce`** (e.g., `TimeWindowReduce`, `QcMarkerReduce`).
-- Comments and identifier names should use "**Remove**" instead of "Reject" for filters that reduce obs space.
+- Comments should use "**Remove**" instead of "Reject" for filters that reduce obs space.
 
 **Logging/diagnostic flags:**
 - Both default to `false`. They will be selectively enabled based on real-time diagnostic needs.
@@ -67,12 +66,12 @@ Filters using `action: reduce obs space` permanently remove observations before 
 
 Standard ordering:
 ```yaml
-PolygonReduce             # Remove obs outside the regional domain polygon
-ObsInvalidReduce          # Remove obs with invalid ObsValue
-ObsTypeReduce             # Remove obs of other ObsTypes
-TimeWindowReduce          # Remove obs outside the time window
-QcMarkerReduce            # Remove obs with QualityMarker > 3
-GaussianThinningReduce    # Spatial/temporal thinning
+PolygonCheck             # Remove obs outside the regional domain polygon
+ObsInvalidCheck          # Remove obs with invalid ObsValue
+ObsTypeCheck             # Remove obs of other ObsTypes
+TimeWindowCheck          # Remove obs outside the time window
+QcMarkerCheck            # Remove obs with QualityMarker > 3
+GaussianThinning         # Spatial/temporal thinning
 # Additional reduce filters for satellite DA (following GSI QC)
 ```
 

@@ -6,7 +6,12 @@ Use **2 spaces** for indentation consistently. Extra or fewer spaces are not all
 
 > **Note:** This is not strictly enforced currently due to historic reasons, but strict YAML lint will be enabled in the future.
 
-## 2. Obs Space Naming
+## 2. Comments and Spacing
+
+- Comments should be either **trailing comments** (on the same line as code) or **aligned with the corresponding YAML block** they describe.
+- Use **one empty line** to separate YAML blocks when needed to improve readability.
+
+## 3. Obs Space Naming
 
 All obs space names follow the convention **`platform_X###`**:
 
@@ -22,13 +27,13 @@ All obs space names follow the convention **`platform_X###`**:
 - Radiance observations follow the "sensor/instr/sat" (SIS) column of [satinfo](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/fix/jedi/satinfo.rrfs).
 - For satellite winds, extra suffix "satelliteID" is added, for example, `satwnd_uv245_270`
 
-## 3. File References
+## 4. File References
 
 All file references in YAML should use **relative paths** to the current JEDI run directory. Do not use absolute paths or Jinja2 templates. Required files are linked to the run directory by the workflow at runtime.
 
 This improves readability and maintainability.
 
-## 4. Filter Identifier
+## 5. Filter Identifier
 
 Every filter must have an **`identifier`** section with a unique name, enabling easy reference, modification, and removal:
 
@@ -47,7 +52,7 @@ identifier:
 - Both default to `false`. They will be selectively enabled based on real-time diagnostic needs.
 - For filters that will never need logging or diagnostics, these lines may be omitted.
 
-## 5. Filter Ordering and `NewLoopReset`
+## 6. Filter Ordering and `NewLoopReset`
 
 The **first filter** in each obs space must be `AcceptList` for outer-loop reset. It clears all QC flags from the previous outer loop so QC starts fresh:
 
@@ -58,7 +63,7 @@ The **first filter** in each obs space must be `AcceptList` for outer-loop reset
     name: NewLoopReset
 ```
 
-## 6. Reduce Obs Space Filters
+## 7. Reduce Obs Space Filters
 
 Filters using `action: reduce obs space` permanently remove observations before analysis. They:
 - Apply **only at outer loop 0** (no `apply at iterations` needed since that is the default).
@@ -77,7 +82,7 @@ GaussianThinning         # Spatial/temporal thinning
 
 > **Note:** `ObsErrorBoundsCheck` and `ObsValueBoundsCheck` use `action: reject` instead of `reduce obs space`, since we may still want to examine their O−B values.
 
-## 7. Iteration Control
+## 8. Iteration Control
 
 All filters (except `reduce obs space` filters) must specify **`apply at iterations: 0,1`** immediately after `- filter:`:
 
@@ -91,7 +96,7 @@ All filters (except `reduce obs space` filters) must specify **`apply at iterati
 
 This ensures filters are applied in every outer loop iteration.
 
-## 8. Filter Key Ordering
+## 9. Filter Key Ordering
 
 Within each filter block, keys should appear in the following order:
 

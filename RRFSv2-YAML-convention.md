@@ -138,7 +138,7 @@ Within each filter block, keys should appear in the following order:
 
 YAMLs are generated through a two-stage pipeline to support different experiments, different use cases, and different applications (RRFS, RTMA, AR-PS, global, etc.).
 
-### Stage 1: `smart_yaml.py` — assemble at experiment setup time
+### Stage 1: `smart_superyaml.py` — assemble at experiment setup time
 
 At experiment setup time, after running `setup_rocoto.py`, the following are fixed:
 
@@ -146,7 +146,7 @@ At experiment setup time, after running `setup_rocoto.py`, the following are fix
 - DA type (JEDIVAR, GETKF, HOFX)
 - top level GETKF configuration (one-step or two-step)
 
-`smart_yaml.py` assembles a **complete super YAML file** based on the experiment setup and application needs (for example, global applications don't need the `PolygonCheck` and `RegionalDomainCheck` filters) and places it under `${expdir}/config`.
+`smart_superyaml.py` assembles a **complete super YAML file** based on the experiment setup and application needs (for example, global applications don't need the `PolygonCheck` and `RegionalDomainCheck` filters) and places it under `${expdir}/config`.
 
 ### Stage 2: `yaml_finalize.py` — finalize cycle-dependent parts at runtime
 

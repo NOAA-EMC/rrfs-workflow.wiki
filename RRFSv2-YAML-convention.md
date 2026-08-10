@@ -25,7 +25,7 @@ All obs space names follow the convention **`platform_X###`**:
 - For conventional observations, refer to [convinfo](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/fix/jedi/convinfo.rrfs): `platform` = "msgtype" column, `X` = "otype" column, `###` = "type" column.
 - Some observations (e.g., `refl10cm`, `gnss_ztd`) do not have BUFR types.
 - Radiance observations follow the "sensor/instr/sat" (SIS) column of [satinfo](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/fix/jedi/satinfo.rrfs).
-- For satellite winds, extra suffix "satelliteID" is added, for example, `satwnd_uv245_270`
+- For satellite winds, an extra suffix "satelliteID" is added, for example, `satwnd_uv245_270`.
 
 ## 4. File References
 
@@ -47,7 +47,7 @@ identifier:
 **Naming rules:**
 - Use **CamelCase**, consistent with JEDI ObsFunction naming.
 - Comments should use "**Remove**" instead of "Reject" for filters that reduce obs space.
-- An filter identifiers may be the similar as the filter type (e.g. `Polygon Check`) or the ObsFunction applied. That's expected. As long as the identifiers are unique in each obs space, we are fine.
+- A filter identifier may be similar to the filter type (e.g., `Polygon Check`) or the ObsFunction applied. That's expected. As long as identifiers are unique within each obs space, we are fine.
 
 **Logging/diagnostic flags:**
 - Both default to `false`. They will be selectively enabled based on real-time diagnostic needs.
@@ -87,6 +87,9 @@ The **first filter** in each obs space must be `AcceptList` for outer-loop reset
   identifier:
     name: NewLoopReset
 ```
+
+The **second filter** is usually `PolygonCheck`.     
+All `reduce obs space` filters should be placed before other filters.
 
 ## 7. Reduce Obs Space Filters
 
@@ -131,3 +134,22 @@ Within each filter block, keys should appear in the following order:
 4. Filter-specific keys (`filter variables`, `where`, `test variables`, `threshold`, etc.)
 5. `action:` — always last (if present)
 
+## 10. YAML Generation Pipeline
+
+YAMLs are generated through a two-stage pipeline to support different experiments, different use cases, and different applications (RRFS, RTMA, AR-PS, global, etc.).
+
+### Stage 1: `smart_yaml.py` — assemble at experiment setup time
+
+At experiment setup time, after running `setup_rocoto.py`, the following are fixed:
+
+- Experiment domain (e.g., CONUS, Alaska, global)
+- DA type (JEDIVAR, GETKF, HOFX)
+- top level GETKF configuration (one-step or two-step)
+
+`smart_yaml.py` assembles a **complete super YAML file** based on the experiment setup and application needs (for example, global applications don't need the `PolygonCheck` and `RegionalDomainCheck` filters) and places it under `${expdir}/config`.
+
+### Stage 2: `yaml_finalize.py` — finalize cycle-dependent parts at runtime
+
+This modifies configurations that **change between cycles** at runtime (e.g., dates, cycle-specific settings).
+
+It can also switch between **3DVAR**, **3DEnVAR**, and **hybrid 3DEnVar** to facilitate developmental testing without re-running the full experiment setup.

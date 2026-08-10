@@ -148,7 +148,7 @@ At experiment setup time, after running `setup_rocoto.py`, the following are fix
 
 `smart_superyaml.py` assembles a **complete super YAML file** based on the experiment setup and application needs (for example, global applications don't need the `PolygonCheck` and `RegionalDomainCheck` filters) and places it under `${expdir}/config`.
 
-### Stage 2: `yaml_finalize.py` — finalize cycle-dependent parts at runtime
+### Stage 2: `yaml_finalize` — finalize cycle-dependent parts at runtime
 
 This modifies configurations that **change between cycles** at runtime (e.g., dates, cycle-specific settings).
 

@@ -1,3 +1,23 @@
+### Download FIX_RRFS2 from AWS and Integrate with rrfs-workflow (v2)
+#### 1. Make sure `awscli` is available
+If `awscli` is not available, users can follow [this user guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) to install it.
+
+Here is an example to install `awscli v2` on a HPC:
+```
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+./aws/install -i $HOME/aws-cli  -b $HOME/bin
+```
+#### 2. Download FIX_RRFS2
+```
+mkdir FIX_RRFS2
+cd FIX_RRFS2
+aws s3 sync s3://noaa-gsl-experimental-pds/fix_rrfs2/v2.1.4-3.4/main  ./   --no-sign-request
+```
+Users usually need to generate their own bump localization files for 3DEnVar or hybrid 3DEnVar based on the MPI layout appropriate to their HPC environment. [This wiki page]()
+Some precomputed bump localization files (
+
+
 ### Under the hood
 
 To run the end-to-end MPAS- and JEDI-based RRFS workflow (v2), in addition to cloning the code repository, users need to stage a set of **fix files**, which are an integral part of the experimental RRFSv2 system.

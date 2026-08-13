@@ -32,6 +32,8 @@
 
 [deploy a realtime run on Jet](https://github.com/NOAA-EMC/rrfs-workflow/wiki/deploy-a-realtime-run-in-Jet)
 
+[Download the FIX_RRFS2 dataset from AWS](Download-the-FIX_RRFS2-dataset-from-AWS)
+
 [fix file management policy](fix-file-management-policy)
 
 [run-experiments-using-restart-files](run-experiments-using-restart-files)

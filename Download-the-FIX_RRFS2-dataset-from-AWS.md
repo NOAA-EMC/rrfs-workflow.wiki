@@ -20,7 +20,8 @@ Together, these directories contain the fix files required by various components
 - UPP lookup tables and control files
 - Other supporting fix files required by the RRFSv2 workflow
 
-> **NOTE**: As described in Section 3, small text files are included directly in the rrfs-workflow (v2) repository rather than in FIX_RRFS2.
+> **NOTE1**: As described in Section 3, small text files are included directly in the rrfs-workflow (v2) repository rather than in FIX_RRFS2.    
+> **NOTE2**: FIX_RRFS2 is pre-staged on `Ursa`, `Hera`, `Gaea`, `Orion`, `Hercules`, `Derecho (partially)` and no need to download it from AWS.
 
 ### 2. Download FIX_RRFS2 and link it in rrfs-workflow (v2)
 #### 2.1 Make sure `awscli` is available
@@ -50,7 +51,7 @@ Some files in `FIX_RRFS2` have multiple versions. Selection of the appropriate f
 Each rrfs-workflow (v2) commit is associated with a version number, such as `v2.1.4-4.5`.     
 FIX_RRFS2 releases on AWS are similarly versioned, such as `v2.1.4-3.4`.     
 A FIX_RRFS2 release is compatible with rrfs-workflow versions starting from the corresponding version up to, but not including, the next FIX_RRFS2 release. For example, if two consecutive FIX_RRFS2 releases are: `FIX_RRFS2/v2.1.4-3.4`, `FIX_RRFS2/v2.1.4-9.9`, then `FIX_RRFS2/v2.1.4-3.4` is used by rrfs-workflow versions from `v2.1.4-3.4` through `v2.1.4-9.8`.    
->**NOTE**: `v2.1.4-9.8` is used here only as an example to illustrate the versioning scheme; it does not imply that this exact version will be released.
+>**NOTE**: `v2.1.4-9.9` is used here only as an example to illustrate the versioning scheme; it does not imply that this exact version will be released.
 
 Because rrfs-workflow manages the selection and linking of fix files, **do not copy the contents of FIX_RRFS2 directly into** `rrfs-workflow/fix/`. Instead, configure rrfs-workflow to point to the downloaded FIX_RRFS2 directory.    
 

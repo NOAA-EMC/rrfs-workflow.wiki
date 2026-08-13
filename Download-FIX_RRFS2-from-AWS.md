@@ -1,3 +1,27 @@
+### 1. FIX_RRFS2 at AWS
+The FIX_RRFS2 dataset is released and publicly available at the following AWS S3 location:    
+https://noaa-gsl-experimental-pds.s3.amazonaws.com/index.html#fix_rrfs2/
+
+For example, the `fix_rrfs2/v2.1.4-3.4` release consists of two main components:
+- main/: approximately 126 GB
+- bumploc/: approximately 54 GB
+
+Together, these directories contain the fix files required by various components of the RRFSv2 workflow, including:
+- Fengsha dust input files
+- RAVE dummy input files
+- CRTM coefficient files
+- Precomputed localization files
+- Precomputed MPAS graph partition files
+- GSI background-error binary files
+- MPAS mesh grid, static, invariant files
+- MPAS model TBL/DBL files
+- Initial satellite bias (satbias) files
+- Lake and land masks
+- UPP lookup tables and control files
+- Other supporting fix files required by the RRFSv2 workflow
+
+> **NOTE**: As described in Section 3, small text files are included directly in the rrfs-workflow (v2) repository rather than in FIX_RRFS2.
+
 ### 2. Download FIX_RRFS2 and link it in rrfs-workflow (v2)
 #### 2.1 Make sure `awscli` is available
 If `awscli` is not available, users can follow [this user guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) to install it.
@@ -45,7 +69,7 @@ ln -snf /path/to/FIX_RRFS2 .agent
 ```
 The first method is recommended because it provides a persistent configuration that can be recreated automatically by the workflow tools. The second method is convenient for temporary or manual setups, but the `.agen`t symbolic link may be overwritten when `build.sh` or `setup_rocoto.py` is run.
 
-### Under the hood
+### 3. Under the hood
 
 To run the end-to-end MPAS- and JEDI-based RRFS workflow (v2), in addition to cloning the code repository, users need to stage a set of **fix files**, which are an integral part of the experimental RRFSv2 system.
 

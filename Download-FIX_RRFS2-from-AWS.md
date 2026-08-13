@@ -1,22 +1,49 @@
-### Download FIX_RRFS2 from AWS and Integrate with rrfs-workflow (v2)
-#### 1. Make sure `awscli` is available
+### 2. Download FIX_RRFS2 and link it in rrfs-workflow (v2)
+#### 2.1 Make sure `awscli` is available
 If `awscli` is not available, users can follow [this user guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) to install it.
 
-Here is an example to install `awscli v2` on a HPC:
+For example, AWS CLI v2 can be installed in a user's home directory on an HPC system as follows:
 ```
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 unzip awscliv2.zip
 ./aws/install -i $HOME/aws-cli  -b $HOME/bin
 ```
-#### 2. Download FIX_RRFS2
+#### 2.2. Download FIX_RRFS2
 ```
 mkdir FIX_RRFS2
 cd FIX_RRFS2
 aws s3 sync s3://noaa-gsl-experimental-pds/fix_rrfs2/v2.1.4-3.4/main  ./   --no-sign-request
 ```
-Users usually need to generate their own bump localization files for 3DEnVar or hybrid 3DEnVar based on the MPI layout appropriate to their HPC environment. [This wiki page]()
-Some precomputed bump localization files (
+Users may need to generate their own bump localization files for 3DEnVar or hybrid 3DEnVar based on the MPI layout appropriate to their HPC environment. See [this wiki page](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Generate-static.nc,-invariant.nc-and-bumploc.nc) for instructions on generating BUMP localization files..
 
+Some precomputed bump localization files (conus3km: 400, 800 cores; conus12km: 40, 80, 120 cores; na12km: 400 cores) are available on AWS.     If one of these configurations is appropriate for your environment, download the precomputed files with:
+```
+cd FIX_RRFS2
+aws s3 sync s3://noaa-gsl-experimental-pds/fix_rrfs2/v2.1.4-3.4/bumploc  ./bumploc   --no-sign-request
+```
+#### 2.3 Link FIX_RRFS2 in rrfs-workflow
+Some files in `FIX_RRFS2` have multiple versions. Selection of the appropriate files is handled automatically by rrfs-workflow through its GIT version history.    
+Each rrfs-workflow (v2) commit is associated with a version number, such as `v2.1.4-4.5`.     
+FIX_RRFS2 releases on AWS are similarly versioned, such as `v2.1.4-3.4`.     
+A FIX_RRFS2 release is compatible with rrfs-workflow versions starting from the corresponding version up to, but not including, the next FIX_RRFS2 release. For example, if two consecutive FIX_RRFS2 releases are: `FIX_RRFS2/v2.1.4-3.4`, `FIX_RRFS2/v2.1.4-9.9`, then `FIX_RRFS2/v2.1.4-3.4` is used by rrfs-workflow versions from `v2.1.4-3.4` through `v2.1.4-9.8`.    
+>**NOTE**: `v2.1.4-9.8` is used here only as an example to illustrate the versioning scheme; it does not imply that this exact version will be released.
+
+Because rrfs-workflow manages the selection and linking of fix files, **do not copy the contents of FIX_RRFS2 directly into** `rrfs-workflow/fix/`. Instead, configure rrfs-workflow to point to the downloaded FIX_RRFS2 directory.    
+
+The recommended method is to configure `FIX_RRFS_LOCATION` in `workflow/tools/init.sh`:
+```
+cd rrfs-workflow/workflow
+vi tools/init.sh
+   # under the hostgeneric entry, replace "exit 0" with "FIX_RRFS_LOCATION=/path/to/FIX_RRFS2"
+export MACHINE=hostgeneric
+   # now, build.sh, setup_rocoto.py will link correct fix files automatically
+```
+Alternatively, you can create the `.agent` symbolic link directly:
+```
+cd rrfs-workflow/fix
+ln -snf /path/to/FIX_RRFS2 .agent
+```
+The first method is recommended because it provides a persistent configuration that can be recreated automatically by the workflow tools. The second method is convenient for temporary or manual setups, but the `.agen`t symbolic link may be overwritten when `build.sh` or `setup_rocoto.py` is run.
 
 ### Under the hood
 

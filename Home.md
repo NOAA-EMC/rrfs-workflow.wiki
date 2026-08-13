@@ -2,6 +2,8 @@
 
 [**rrfs‐workflow code norm**](code-norms)    
 
+[RRFSv2 YAML convention](RRFSv2-YAML-convention)
+
 [Address the Linter comments](Address-the-Linter-comments)    
 
 [Transfer grib2 files under UPP to Hera/Ursa for the MATS verification](Transfer-grib2-files-under-UPP-to-Jet-Hera-for-the-MATS-verification)

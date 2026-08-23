@@ -10,29 +10,23 @@ cd rrfs-workflow/sorc
 **NOTE**:  
 - If doing chemistry data assimilation, one needs to remove the `no_da` option and build as `./build.all`
 - If one want to do more chemistry species beyond smoke/dust, one needs to add the `chem` option and build as `./build.all chem noda`, which will clone the `cheMPAS-Fire/MPAS-Model` to replace the default MPAS-Model
+- To allow chemistry applications use a MPAS-Model version between the official workflow one (more stable) and the cheMPAS-Fire one (0Day changes), one may replace "chem" in the above entry with "chemrrfs".
 
 # 2. Setup and run experiments:
 Example:
 ```
 cd workflow
 cp exp/exp.conus12km exp.conus12km
-vi exp.conus12km # set DO_CHEMISTRY=true; modify EXP_NAME, OPSROOT, RETRO_PERIOD and others as needed.
 cp config_resources/config.chemistry .
+vi exp.conus12km # set DO_CHEMISTRY=true; modify EXP_NAME, OPSROOT, RETRO_PERIOD and others as needed.
 vi config.chemistry # double check whether chemistry related variables are set correctly
-     # for realtime dev2 experiments, one only need to use the `exp.rt_jet_dev2` file and `config.chemistry` is NOT needed.
 ./setup_rocoto.py exp.conus12km
 ``` 
 **NOTE**:  
-1. Lots of variables are modified in `config.chemistry`, such as `CYC_INTERVAL, CYCLEDEF_IC_STEP_HRS, LBC_CYCS, COLDSTART_CYCS, FCST_LEN_HRS_CYCLES, LBC_LENGTH, etc`. The settings in config.chemistry will override the corresponding settings in the exp file.    
-We adopt this strategy so that one can run the chemistry workflow out-of-the-box with minimum changes for retros.
+1. To run experiments without data assimilation, one will need to turn off DA in the exp file by modifying a few parameters.    
+To facilitate this process, one can run such as `tools/chem_coldstart_exp_tweak.py exp.conus12km` to make needed changes in one command.
 
-Be aware that `config.chemistry` is NOT a must and one can always configure all chemistry-related settings in the exp file.    
-   
-2. The default setting in `config.chemistry` does NOT do data assimilation.    
-Although `DO_IODA`,`DO_JEDI`,`DO_CYC` are set to `true` by default in exp files, they are overrode to `false` in `config.chemistry` if available.    
-So if one wants to do chemistry DA, one needs to change them back to `true` in config.chemistry or don't use config.chemistry.   
-
-3. In the testing/debugging stage, one can add `export RETRO_CYCLETHROTTLE=1`, `export KEEPDATA=YES` in the exp file to help with the process.
+2. For simplicity or easier to reuse, one can combine `exp.conus12km` and `config.chemistry` into one file (such as [exp.dev2](https://github.com/wx-workflow/exp_depot/blob/main/dev2/exp.dev2_ursa)) and use this file directly without `config.chemistry`. In this situation, be sure to remove `config.chemistry` from the current directory otherwise it may unexpectedly overwrite some settings in exp.dev2.
 
 The other procedures/steps are the same as running regular RRFS experiments in this documentation [link](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
 
@@ -53,7 +47,6 @@ CHEM_GROUPS="smoke, anthro, pollen, dust, rwc"
 ### 3.3 Staged Chemistry input data
 ```
 Hera/Ursa: /scratch4/BMC/acomp/cheMPAS-Fire/input
-Jet: /lfs6/BMC/rtwbl/cheMPAS-Fire/input
    and realtime raw RAVE data: /public/data/grids/nesdis/3km_fire_emissions
 Gaea: /gpfs/f6/drsa-fire3/world-shared/cheMPAS-Fire/input
 ```

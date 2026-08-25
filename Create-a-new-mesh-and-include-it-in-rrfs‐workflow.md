@@ -126,7 +126,7 @@ ln -snf ../MPAS-Tools/mesh_tools/hex_projection/project_hexes .
   cell_spacing_km  = 3.5
   mesh_length_x_km = 6600,
   mesh_length_y_km = 5000,
-  earth_radius_km  = 6370,
+  earth_radius_km  = 6378.14,
 /
 &projection
   projection_type = "lambert_conformal",

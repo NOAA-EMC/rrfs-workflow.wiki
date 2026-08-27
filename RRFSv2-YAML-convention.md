@@ -124,7 +124,14 @@ All filters (except `reduce obs space` filters) must specify **`apply at iterati
 
 This ensures filters are applied in every outer loop iteration.
 
-## 9. Filter Key Ordering
+## 9. Derived variables
+Sometimes, for certain filters to work correctly, we need to first generate intermediate variables using the "variable assignment" filter.     
+
+In this situation, it is always preferable to put the new variables under the `DerivedData/` group, for example, `assignments.name: DerivedData/cloudFree`. 
+
+There is no need to distinguish whether a variable is metadata or data, since the distinction can sometimes be difficult to define clearly. The only exception is the `DerivedObsValues` group, which receives special treatment in the JEDI operator.
+
+## 10. Filter Key Ordering
 
 Within each filter block, keys should appear in the following order:
 
@@ -134,7 +141,7 @@ Within each filter block, keys should appear in the following order:
 4. Filter-specific keys (`filter variables`, `where`, `test variables`, `threshold`, etc.)
 5. `action:` — always last (if present)
 
-## 10. YAML Generation Pipeline
+## 11. YAML Generation Pipeline
 
 YAMLs are generated through a two-stage pipeline to support different experiments, different use cases, and different applications (RRFS, RTMA, AR-PS, global, etc.).
 

@@ -129,7 +129,7 @@ Sometimes, for certain filters to work correctly, we need to first generate inte
 
 In this situation, it is always preferable to put the new variables under the `DerivedData/` group, for example, `assignments.name: DerivedData/cloudFree`. 
 
-There is no need to distinguish whether a variable is metadata or data, since the distinction can sometimes be difficult to define clearly. The only exception is the `DerivedObsValues` group, which receives special treatment in the JEDI operator.
+There is no need to distinguish whether a variable is metadata or data, since the distinction can sometimes be difficult to define clearly. The exceptions are (1). the `DerivedObsValues` group, which receives special treatment in the JEDI operator. (2). Some data is clearly metadata and we want to assign them into the `MetaData` group to be consistent with other metadata.
 
 ## 10. Filter Key Ordering
 

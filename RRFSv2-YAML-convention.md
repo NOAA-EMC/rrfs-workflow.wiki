@@ -127,9 +127,9 @@ This ensures filters are applied in every outer loop iteration.
 ## 9. Derived variables
 Sometimes, for certain filters to work correctly, we need to first generate intermediate variables using the "variable assignment" filter.     
 
-In this situation, it is always preferable to put the new variables under the `DerivedData/` group, for example, `assignments.name: DerivedData/cloudFree`. 
+In this situation, it is always preferable to put the new variables under the `DerivedData/` group, for example, `assignments.name: DerivedData/CLWRetFromObs`. 
 
-There is no need to distinguish whether a variable is metadata or data, since the distinction can sometimes be difficult to define clearly. The exceptions are (1). the `DerivedObsValues` group, which receives special treatment in the JEDI operator. (2). Some data is clearly metadata and we want to assign them into the `MetaData` group to be consistent with other metadata and to be correctly used in JEDI (e.g., MetaData/sensorCentralWavenumber).
+There is no need to distinguish whether a variable is metadata or data, since the distinction can sometimes be difficult to define clearly. The exceptions are (1). the `DerivedObsValues` group, which receives special treatment in the JEDI operator. (2). Some data is clearly metadata and we want to assign them into the `MetaData` group to be consistent with other metadata and to be correctly used in JEDI (e.g., MetaData/sensorCentralWavenumber). (3). Modifications to variables from other groups such as MetaData, it would be a good idea to store any corrected versions in variables from the DerivedMetaData group (e.g., DerivedMetaData/cloudFree).
 
 ## 10. Filter Key Ordering
 

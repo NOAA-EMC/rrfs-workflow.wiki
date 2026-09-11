@@ -97,7 +97,7 @@ ln -snf ${retroDIR} ${expName}
   cp /home/role.amb-verif/VERIF/xml/retro/cref_retro_mpas.xml  ${crefVerifDIR}/cref_retro.xml
   cp /home/role.amb-verif/VERIF/xml/retro/submit_cref_retro  ${crefVerifDIR}/
 
-# 2. modify line 35 and line 38 and line 91 if necessary of cref_retro.xml
+# 2. modify line 35, line 38, and line 91 if necessary of cref_retro.xml
      1) line 35 RRFSV2_CONUS_3KM_EXP, the ${expName}, note "RRFSv2_conus_*km_ret_" is not included.
         i.e. if your ${expName} is RRFSv2_conus_12km_ret_May2024_my_exp_name, put my_exp_name.
      2) line 38 RRFSV2_CONUS_3KM_DIR, the working directory, i.e. your ${retroDIR}

@@ -89,6 +89,24 @@ ln -snf ${retroDIR} ${expName}
 cd /home/role.amb-verif/visibility/retro_data
 ln -snf ${retroDIR} ${expName}
 /home/role.amb-verif/visibility/retro_driver.tcsh ${expName} ${start_epoch} ${end_epoch} 1
+
+# Radar Reflectivity
+# 1. make a copies of both the rocoto XML file, cref_retro_mpas.xml, and the submission script, submit_cref_retro from /home/role.amb-verif/VERIF/xml/retro to some directory of your own, e.g, /home/role.amb-verif/Junjun.Hu
+
+  set crefVerifDIR="/home/role.amb-verif/Junjun.Hu"
+  cp /home/role.amb-verif/VERIF/xml/retro/cref_retro_mpas.xml  ${crefVerifDIR}/cref_retro.xml
+  cp /home/role.amb-verif/VERIF/xml/retro/submit_cref_retro  ${crefVerifDIR}/
+
+# 2. modify line 35 and line 38 and line 91 if necessary of cref_retro.xml
+     1) line 35 RRFSV2_CONUS_3KM_EXP, the ${expName}, note "RRFSv2_conus_*km_ret_" is not included.
+        i.e. if your ${expName} is RRFSv2_conus_12km_ret_May2024_my_exp_name, put my_exp_name.
+     2) line 38 RRFSV2_CONUS_3KM_DIR, the working directory, i.e. your ${retroDIR}
+     3) line 91 <cycledef group="1hr>, the begin and end time.  
+
+# 3. modify submit_cref_retro to the rocoto exact xml and db file.   
+
+# 4. put is in the crontab.  
+  
 ```
 
 ### 5. Update the MATS metadata to expedite sending the verification stats to the website
@@ -99,6 +117,7 @@ ln -snf ${retroDIR} ${expName}
 ~/mats_metadata/update_metadata_surfrad.py ${expName}
 ~/mats_metadata/update_metadata_visibility.py ${expName}
 ~/mats_metadata/update_metadata_ceiling.py ${expName}
+~/mats_metadata/update_metadata_cref.py ${expName}
 ```
 and then visit the following urls to refresh corresponding MATS metadata:    
 [UpperAir](https://gsl.noaa.gov/mats/upperair/refreshMetadata), [Surface](https://gsl.noaa.gov/mats/surface/refreshMetadata), [SURFRAD](https://gsl.noaa.gov/mats/surfrad/refreshMetadata), [C&V](https://gsl.noaa.gov/mats/ceil-vis/refreshMetadata) and [MRMS QPE](https://gsl.noaa.gov/mats/precipitation1hr/refreshMetadata)

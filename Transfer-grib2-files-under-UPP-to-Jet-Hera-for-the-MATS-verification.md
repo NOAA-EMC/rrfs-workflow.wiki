@@ -105,7 +105,7 @@ ln -snf ${retroDIR} ${expName}
 
 # 3. modify submit_cref_retro to the rocoto exact xml and db file.   
 
-# 4. put is in the crontab.  
+# 4. put submit_cref_retro in crontab to run.  
   
 ```
 

@@ -56,7 +56,7 @@ After the merge of PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1748/, one 
 
 Option 1: Stage restart files. Note that fire emission process look back 24 hours to generate new emission data, if you want to restart several test experiments from the same start state, please link or copy one full day of control run. More details coming soon after the merge. 
 
-Option 2: Force boot the first prep_ic from all aerosol fields from IC source, which can be all 0 if no tracers available in the IC source used. 
+Option 2: After the completion of first cycle ic task(s), force boot the first prep_ic from all aerosol fields from IC source, which can be all 0 if no tracers available in the IC source used. 
 ```
 rboot YYYYMMDDHHMM prep_ic
 or

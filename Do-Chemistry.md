@@ -44,9 +44,18 @@ CHEM_GROUPS="smoke"
 CHEM_GROUPS="smoke, dust"
 CHEM_GROUPS="smoke, anthro, pollen, dust, rwc"
 ```
-### 3.3 Staged Chemistry input data
+### 3.3 Staged chemistry input data
 ```
 Hera/Ursa: /scratch4/BMC/acomp/cheMPAS-Fire/input
    and realtime raw RAVE data: /public/data/grids/nesdis/3km_fire_emissions
 Gaea: /gpfs/f6/drsa-fire3/world-shared/cheMPAS-Fire/input
 ```
+
+### 3.4 Cycling chemistry species from restart files during cold start cycles
+After the merge of PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1748/, one has the option to cycle chemistry species from restart files during cold start cycles during prep_ic task by setting CYCLE_CHEMISTRY=true (default option) in config file. In order to run the first cold start, one has to stage mpasout restart file or force boot the first prep_ic below from all aerosol fields from IC source, which can be all 0 if no tracers available. 
+Force boot commands example:
+```
+rboot YYYYMMDDHHMM prep_ic
+rocotoboot -w rrfs.xml -d rrfs.db -c 202405120000  -t prep_ic
+```
+**Note** Fire emission process look back 24 hours to generate new emission data, if you want to restart several test experiments from the same start state, please link or copy one full days of control run.

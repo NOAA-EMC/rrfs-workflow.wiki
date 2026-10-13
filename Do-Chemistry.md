@@ -52,10 +52,9 @@ Gaea: /gpfs/f6/drsa-fire3/world-shared/cheMPAS-Fire/input
 ```
 
 ### 3.4 Cycling chemistry species from restart files during cold start cycles
-After the merge of PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1748/, one has the option to cycle chemistry species from restart files during cold start cycles during prep_ic task by setting CYCLE_CHEMISTRY=true (default option) in config file. In order to run the first cold start, one has to stage mpasout restart file or force boot the first prep_ic below from all aerosol fields from IC source, which can be all 0 if no tracers available. 
-Force boot commands example:
+After the merge of PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1748/, one has the option to cycle chemistry species from restart files during cold start cycles during prep_ic task by setting CYCLE_CHEMISTRY=true (default option) in config file. In order to run the first cold start, one has to stage restart files or force boot the first prep_ic (sample commands below) from all aerosol fields from IC source, which can be all 0 if no tracers available in the IC source used. **Note:** Fire emission process look back 24 hours to generate new emission data, if you want to restart several test experiments from the same start state, please link or copy one full day of control run.
 ```
 rboot YYYYMMDDHHMM prep_ic
+or
 rocotoboot -w rrfs.xml -d rrfs.db -c 202405120000  -t prep_ic
 ```
-**Note** Fire emission process look back 24 hours to generate new emission data, if you want to restart several test experiments from the same start state, please link or copy one full days of control run.

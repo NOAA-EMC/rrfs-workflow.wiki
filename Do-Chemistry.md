@@ -52,9 +52,9 @@ Gaea: /gpfs/f6/drsa-fire3/world-shared/cheMPAS-Fire/input
 ```
 
 ### 3.4 Cycling chemistry species from restart files during cold start cycles
-After the merge of PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1748/, one has the option to cycle chemistry species from restart files during cold start cycles during prep_ic task by setting CYCLE_CHEMISTRY=true (default option) in config file. In order to run the first cold start, one has to take one of the two options below: 
+After the merge of PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1748/, all aerosol tracers are cycled during cold start hours from restart files in prep_ic task. In order to run the first cold start, one has to take one of the two options below: 
 
-Option 1: Stage restart files. Note that fire emission process look back 24 hours to generate new emission data, if you want to restart several test experiments from the same start state, please link or copy one full day of control run. More details coming soon after the merge. 
+Option 1: Stage restart files. Note that fire emission process look back 24 hours (EBB 2, not available yet; current EBB 1 take smoke emissions directly from RAVE) to generate new emission data, if you want to restart several test experiments from the same start state, please link or copy one full day of control run. More details coming soon after the merge. 
 
 Option 2: After the completion of first cycle ic task(s), force boot the first prep_ic from all aerosol fields from IC source, which can be all 0 if no tracers available in the IC source used. 
 ```
